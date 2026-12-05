@@ -73,6 +73,16 @@
   .nav-big a:hover{transform:translateX(12px)}
   .overlay-bottom{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:18px}
 
+  /* hero actions */
+  .hero-actions{display:flex;align-items:center;gap:clamp(14px,2.4vw,28px);flex-wrap:wrap;margin-top:clamp(22px,4vh,40px)}
+  .hero-actions .pill{border-color:var(--accent)}
+
+  /* intro */
+  .intro{padding-top:clamp(58px,8vw,110px);padding-bottom:clamp(48px,6vw,86px);border-bottom:1px solid var(--line)}
+  .intro-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(24px,5vw,80px);align-items:end}
+  .intro-title{font-size:clamp(30px,4.6vw,72px);line-height:1.02;letter-spacing:-.045em;font-weight:700;margin:18px 0 0}
+  .intro-title em{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-weight:400;letter-spacing:-.02em;color:#CFC7BD}
+  .intro-side .lead{margin-bottom:24px}
   /* hero nav */
   .hero-nav{display:flex;gap:clamp(10px,2vw,32px);flex-wrap:wrap;align-items:center;justify-content:flex-end}
   .hero-nav a{
@@ -142,7 +152,7 @@
   /* hero */
   .hero{position:relative;overflow:hidden;display:flex;flex-direction:column;padding:0 var(--pad);min-height:92svh}
   .hero-bg{position:absolute;inset:0;z-index:0}
-  .hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center 58%}
+  .hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center 55%;filter:brightness(.82) saturate(.95) contrast(1.05)}
   .hero-bg::before{display:none}
   .hero-bg::after{
     content:"";position:absolute;inset:0;
@@ -409,7 +419,7 @@
     .hero-sub{gap:8px;flex-direction:column;margin-top:14px}
     .hero-top{flex-direction:column;align-items:flex-start;gap:14px}
     .hero-nav{justify-content:flex-start;gap:12px 16px}
-    .hero-nav a{font-size:10px;letter-spacing:.12em}    .hero{min-height:auto}
+    .hero-nav a{font-size:10px;letter-spacing:.12em}    .intro-grid{grid-template-columns:1fr;gap:20px;align-items:start}    .hero{min-height:auto}
     .hero-bg img{object-position:center 45%}
     .hero-bg::after{background:linear-gradient(180deg,rgba(20,17,14,.9) 0%,rgba(20,17,14,.62) 45%,rgba(20,17,14,.94) 100%)}
     .hero-main{margin-top:24px;max-width:none}
@@ -494,7 +504,7 @@
 
 <header class="hero" id="top">
   <div class="hero-bg" aria-hidden="true">
-    <img src="assets/hero-gen.jpg" alt="">
+    <img src="assets/booth.jpg" alt="">
   </div>
 
   <div class="hero-inner">
@@ -516,16 +526,9 @@
       <span class="micro-lite">4.6 на 2ГИС · 25 отзывов</span>
     </div>
 
-    <div class="hero-main">
-      <div class="hero-copy">
-        <div class="eyebrow micro-lite"><i></i>Кузовной ремонт и технический центр</div>
-        <h2>Кузовной ремонт с дефектовкой <em>до сметы</em></h2>
-        <p class="lead">Показываем повреждения и считаем стоимость до начала работ. Покраска, геометрия, двигатели и коробки.</p>
-        <div class="hero-cta">
-          <a class="pill solid" href="#book">Записаться на осмотр <span aria-hidden="true">→</span></a>
-          <a class="hero-tel" href="tel:+79038434600">+7 903 843-46-00</a>
-        </div>
-      </div>
+    <div class="hero-actions">
+      <a class="pill solid" href="#book">Записаться на осмотр <span aria-hidden="true">→</span></a>
+      <a class="hero-tel" href="tel:+79038434600">+7 903 843-46-00</a>
     </div>
 
     <div class="hero-foot">
@@ -553,6 +556,18 @@
   <div><b><span class="count" data-to="9">0</span> мин</b><span>от остановки пешком</span></div>
 </div>
 
+<section class="sec intro">
+  <div class="intro-grid">
+    <div>
+      <div class="kicker"><i></i><span class="micro">О сервисе</span></div>
+      <h2 class="intro-title">Кузовной ремонт<br><em>с дефектовкой до сметы</em></h2>
+    </div>
+    <div class="intro-side">
+      <p class="lead">Показываем повреждения и считаем стоимость до начала работ. Покраска, геометрия, двигатели и коробки — в одном техцентре на Некрасова, 6.</p>
+      <a class="pill" href="#services">Смотреть услуги <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>
 <section class="sec" id="services">
   <div class="sec-head">
     <div class="kicker"><i></i><span class="micro">( 02 ) — Услуги</span></div>
