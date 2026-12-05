@@ -73,6 +73,44 @@
   .nav-big a:hover{transform:translateX(12px)}
   .overlay-bottom{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:18px}
 
+  /* hero nav */
+  .hero-nav{display:flex;gap:clamp(10px,2vw,32px);flex-wrap:wrap;align-items:center;justify-content:flex-end}
+  .hero-nav a{
+    display:inline-flex;align-items:baseline;gap:7px;font-size:11px;letter-spacing:.16em;
+    text-transform:uppercase;color:#D4CCC2;transition:color .2s,transform .25s cubic-bezier(.2,.6,.2,1)
+  }
+  .hero-nav a span{font-size:8.5px;letter-spacing:.1em;color:#8E8279;transition:color .2s}
+  .hero-nav a:hover{color:#fff;transform:translateY(-2px)}
+  .hero-nav a:hover span{color:var(--accent)}
+
+  /* motion everywhere */
+  @media (hover:hover) and (pointer:fine){
+    .pill{transition:transform .22s cubic-bezier(.2,.6,.2,1),background .2s,color .2s,box-shadow .25s}
+    .pill:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(0,0,0,.4)}
+    .item{transition:background .25s,color .25s,padding .3s,transform .3s cubic-bezier(.2,.6,.2,1)}
+    .item:hover{transform:translateX(5px)}
+    .gallery figure{transition:transform .45s cubic-bezier(.2,.6,.2,1),box-shadow .45s}
+    .gallery figure:hover{box-shadow:0 28px 60px rgba(0,0,0,.55)}
+    .col .thumb{transition:transform .45s cubic-bezier(.2,.6,.2,1),box-shadow .45s}
+    .col:hover .thumb{box-shadow:0 28px 60px rgba(0,0,0,.5)}
+    .brands span{transition:color .25s,transform .25s,letter-spacing .25s}
+    .brands span:hover{color:var(--accent);transform:translateX(6px);letter-spacing:.01em}
+    .rv{transition:transform .3s cubic-bezier(.2,.6,.2,1),border-color .3s,background .3s}
+    .rv:hover{transform:translateY(-4px);border-color:rgba(255,106,19,.55)}
+    .calc-result{transition:transform .45s cubic-bezier(.2,.6,.2,1),box-shadow .45s}
+    .calc-result:hover{transform:translateY(-5px);box-shadow:0 28px 70px rgba(0,0,0,.5)}
+    .route-list li{transition:transform .25s,color .25s}
+    .route-list li:hover{transform:translateX(6px);color:#fff}
+    .q-head{transition:color .2s}
+    .q-head:hover{color:var(--accent)}
+    .dd-btn{transition:border-color .2s,background .2s,transform .2s}
+    .dd-btn:hover{transform:translateY(-1px)}
+    .dd-list li{transition:background .15s,color .15s,padding-left .2s}
+    .dd-list li:hover{padding-left:16px}
+    .foot-big{transition:letter-spacing .5s ease}
+    footer:hover .foot-big{letter-spacing:-.045em}
+  }
+  .tilt{transform-style:preserve-3d;will-change:transform}
   /* loader */
   .loader{
     position:fixed;inset:0;z-index:200;background:var(--black);display:flex;flex-direction:column;
@@ -369,7 +407,9 @@
     .hero-top{padding-top:74px}
     .wordmark{margin-top:12px}
     .hero-sub{gap:8px;flex-direction:column;margin-top:14px}
-    .hero{min-height:auto}
+    .hero-top{flex-direction:column;align-items:flex-start;gap:14px}
+    .hero-nav{justify-content:flex-start;gap:12px 16px}
+    .hero-nav a{font-size:10px;letter-spacing:.12em}    .hero{min-height:auto}
     .hero-bg img{object-position:center 45%}
     .hero-bg::after{background:linear-gradient(180deg,rgba(20,17,14,.9) 0%,rgba(20,17,14,.62) 45%,rgba(20,17,14,.94) 100%)}
     .hero-main{margin-top:24px;max-width:none}
@@ -460,19 +500,25 @@
   <div class="hero-inner">
     <div class="hero-top">
       <div class="brandline"><i></i><b>АвтоМаг</b><span>автосервис</span></div>
-      <span class="micro-lite">Тула · проезд Некрасова, 6</span>
+      <nav class="hero-nav" aria-label="Разделы сайта">
+        <a href="#services"><span>01</span>Услуги</a>
+        <a href="#works"><span>02</span>Работы</a>
+        <a href="#approach"><span>03</span>Как работаем</a>
+        <a href="#faq"><span>04</span>Вопросы</a>
+        <a href="#book"><span>05</span>Контакты</a>
+      </nav>
     </div>
 
     <h1 class="wordmark"><span>АВТОМАГ</span></h1>
 
     <div class="hero-sub">
-      <span class="micro-lite">Кузовной ремонт · покраска · двигатели · Тула</span>
+      <span class="micro-lite">Тула · проезд Некрасова, 6 · открыто до 18:00</span>
       <span class="micro-lite">4.6 на 2ГИС · 25 отзывов</span>
     </div>
 
     <div class="hero-main">
       <div class="hero-copy">
-        <div class="eyebrow micro-lite"><i></i>Открыто до 18:00</div>
+        <div class="eyebrow micro-lite"><i></i>Кузовной ремонт и технический центр</div>
         <h2>Кузовной ремонт с дефектовкой <em>до сметы</em></h2>
         <p class="lead">Показываем повреждения и считаем стоимость до начала работ. Покраска, геометрия, двигатели и коробки.</p>
         <div class="hero-cta">
@@ -1016,6 +1062,31 @@
     });
   }
 
+  /* ---------- pointer motion ---------- */
+  if(!reduced && window.matchMedia('(hover:hover) and (pointer:fine)').matches){
+    [].forEach.call(document.querySelectorAll('.gallery figure, .col .thumb'), function(el){
+      el.classList.add('tilt');
+      el.addEventListener('mousemove', function(e){
+        var r = el.getBoundingClientRect();
+        var px = (e.clientX - r.left) / r.width - .5;
+        var py = (e.clientY - r.top) / r.height - .5;
+        el.style.transform = 'perspective(800px) rotateX(' + (-py * 6).toFixed(2) + 'deg) rotateY(' + (px * 6).toFixed(2) + 'deg) translateY(-5px)';
+      });
+      el.addEventListener('mouseleave', function(){ el.style.transform = ''; });
+    });
+
+    var heroEl = document.querySelector('.hero');
+    var heroImg = document.querySelector('.hero-bg img');
+    if(heroEl && heroImg){
+      heroEl.addEventListener('mousemove', function(e){
+        var r = heroEl.getBoundingClientRect();
+        var x = (e.clientX - r.left) / r.width - .5;
+        var y = (e.clientY - r.top) / r.height - .5;
+        heroImg.style.transform = 'scale(1.06) translate3d(' + (x * -16).toFixed(1) + 'px,' + (y * -12).toFixed(1) + 'px,0)';
+      });
+      heroEl.addEventListener('mouseleave', function(){ heroImg.style.transform = ''; });
+    }
+  }
   /* ---------- counters ---------- */
   var counters = document.querySelectorAll('.count');
   function animateCount(el){
