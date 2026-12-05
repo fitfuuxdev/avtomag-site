@@ -7,10 +7,11 @@
 <meta name="description" content="Автотехцентр «АвтоМаг» в Туле: кузовной ремонт и покраска, ремонт двигателей и АКПП, ходовая, тюнинг, шиномонтаж, запчасти. Проезд Некрасова, 6. +7 903 843-46-00.">
 <style>
   :root{
-    --black:#000;
-    --white:#fff;
-    --grey:#8A8A8A;
-    --line:rgba(255,255,255,.18);
+    --black:#14110E;
+    --black-2:#1B1713;
+    --white:#F4F1EA;
+    --grey:#9E958B;
+    --line:rgba(244,241,234,.16);
     --accent:#FF6A13;
     --pad:clamp(18px,3.4vw,52px);
   }
@@ -56,7 +57,7 @@
 
   /* overlay */
   .overlay{
-    position:fixed;inset:0;z-index:80;background:#000;color:#fff;display:flex;flex-direction:column;
+    position:fixed;inset:0;z-index:80;background:var(--black);color:var(--white);display:flex;flex-direction:column;
     justify-content:space-between;padding:var(--pad);
     clip-path:inset(0 0 100% 0);transition:clip-path .55s cubic-bezier(.76,0,.24,1);visibility:hidden;
   }
@@ -88,6 +89,7 @@
   .hero-cta{display:flex;gap:10px;flex-wrap:wrap}
   .hero-nums{display:flex;gap:clamp(20px,3.4vw,44px)}
   .hero-nums b{display:block;font-size:clamp(22px,2.6vw,34px);line-height:1;letter-spacing:-.04em;margin-bottom:6px}
+  .hero-nums b span,.facts b span{font-size:inherit;letter-spacing:inherit;text-transform:none;color:inherit}
   .hero-nums span{font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--grey)}
   .hero-photo{margin:0 calc(var(--pad) * -1);height:clamp(180px,30vh,380px);overflow:hidden;position:relative}
   .hero-photo img{width:100%;height:100%;object-fit:cover;object-position:center 55%}
@@ -97,7 +99,7 @@
   .socials a:hover{color:var(--grey)}
 
   /* ticker */
-  .ticker{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:15px 0;background:#000}
+  .ticker{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:15px 0;background:var(--black)}
   .ticker-in{display:flex;gap:40px;width:max-content;animation:roll 44s linear infinite;white-space:nowrap}
   .ticker-in span{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:#BDBDBD}
   .ticker-in b{color:#fff;font-weight:700}
@@ -113,7 +115,7 @@
   .two-col{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,100px);align-items:start}
 
   /* band */
-  .band{position:relative;height:clamp(380px,78vh,820px);overflow:hidden;background:#0A0A0A}
+  .band{position:relative;height:clamp(380px,78vh,820px);overflow:hidden;background:var(--black-2)}
   .band img{width:100%;height:100%;object-fit:cover}
   .band::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.3),rgba(0,0,0,.05) 40%,rgba(0,0,0,.62))}
   .band-meta{position:absolute;inset:auto var(--pad) var(--pad);display:flex;justify-content:space-between;align-items:flex-end;z-index:2;gap:20px}
@@ -150,7 +152,7 @@
   .gallery figure:hover img{transform:scale(1.045)}
   .gallery figcaption{
     position:absolute;left:14px;right:14px;bottom:12px;font-size:9.5px;letter-spacing:.13em;
-    text-transform:uppercase;color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.9);line-height:1.4;
+    text-transform:uppercase;color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.9);line-height:1.4;z-index:2;
   }
   .gallery figure::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(0,0,0,.55))}
 
@@ -172,6 +174,38 @@
   .quotes blockquote{margin:0 0 18px;font-size:clamp(19px,2.2vw,28px);line-height:1.28;letter-spacing:-.03em;font-weight:700}
   .quotes .who{font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--grey)}
   .quotes .col-q{border-top:1px solid var(--line);padding-top:22px}
+
+  /* motion */
+  .progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--accent);z-index:90}
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .55s cubic-bezier(.22,.61,.36,1),transform .55s cubic-bezier(.22,.61,.36,1)}
+  .reveal.in{opacity:1;transform:none}
+  .d1{transition-delay:.09s}.d2{transition-delay:.18s}.d3{transition-delay:.27s}
+
+  /* calculator */
+  .calc-wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(26px,5vw,70px);align-items:start}
+  .calc-field{margin-bottom:22px}
+  .calc-field > label{display:flex;justify-content:space-between;gap:12px;margin-bottom:9px}
+  .calc-field select{
+    width:100%;background:var(--black-2);border:1px solid var(--line);color:var(--white);
+    padding:13px 14px;font:inherit;font-size:15px;border-radius:2px;appearance:none;cursor:pointer;
+    background-image:linear-gradient(45deg,transparent 50%,#9E958B 50%),linear-gradient(135deg,#9E958B 50%,transparent 50%);
+    background-position:calc(100% - 20px) 21px,calc(100% - 14px) 21px;background-size:6px 6px,6px 6px;background-repeat:no-repeat;
+  }
+  .calc-field select:focus{outline:2px solid var(--accent);outline-offset:1px}
+  .calc-field input[type=range]{width:100%;appearance:none;height:2px;background:var(--line);outline:none}
+  .calc-field input[type=range]::-webkit-slider-thumb{appearance:none;width:16px;height:16px;border-radius:50%;background:var(--accent);cursor:pointer;border:0}
+  .calc-field input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--accent);border:0;cursor:pointer}
+  .calc-result{border:1px solid var(--line);background:var(--black-2);padding:clamp(22px,3.2vw,38px)}
+  .calc-result > .micro-lite{margin-bottom:18px}
+  .calc-result b{display:block;font-size:clamp(26px,3.6vw,48px);line-height:1.02;letter-spacing:-.045em;margin-bottom:12px;font-variant-numeric:tabular-nums}
+  .calc-result .pill{width:100%;justify-content:center;margin-top:22px}
+  .calc-meta{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:14px;margin-top:6px}
+  .calc-meta span{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--grey)}
+
+  @media (prefers-reduced-motion:reduce){
+    .reveal{opacity:1;transform:none;transition:none}
+    .progress{display:none}
+  }
 
   /* reviews */
   .rev-agg{display:flex;gap:clamp(22px,4vw,54px);align-items:center;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:22px 0;margin-bottom:clamp(20px,3vw,34px);flex-wrap:wrap}
@@ -277,6 +311,8 @@
 </head>
 <body>
 
+<div class="progress" id="scroll-progress" aria-hidden="true"></div>
+
 <div class="hud">
   <div class="hud-left">
     <a class="pill" href="tel:+79038434600">Позвонить <span aria-hidden="true">→</span></a>
@@ -312,7 +348,7 @@
 </div>
 
 <header class="hero" id="top">
-  <h1 class="wordmark">АВТОМАГ</h1>
+  <h1 class="wordmark"><span>АВТОМАГ</span></h1>
 
   <div class="hero-body">
     <div class="hero-copy">
@@ -325,15 +361,15 @@
     </div>
 
     <div class="hero-nums">
-      <div><b>4.6</b><span>на 2ГИС</span></div>
-      <div><b>25</b><span>отзывов</span></div>
-      <div><b>30</b><span>фото работ</span></div>
+      <div><b><span class="count" data-to="4.6" data-dec="1">0</span></b><span>на 2ГИС</span></div>
+      <div><b><span class="count" data-to="25">0</span></b><span>отзывов</span></div>
+      <div><b><span class="count" data-to="30">0</span></b><span>фото работ</span></div>
       <div><b>10–18</b><span>по звонку</span></div>
     </div>
   </div>
 
   <figure class="hero-photo">
-    <img src="assets/band.jpg" alt="Автомобиль Kia с разобранной передней частью в цеху">
+    <img src="assets/hero-gen.jpg" alt="Автомобиль на подъёмнике в цеху автосервиса" class="parallax">
     <figcaption class="cap">
       <span class="micro">( 01 ) — Цех</span>
       <span class="micro">Разбор и дефектовка · покраска · сварка</span>
@@ -349,10 +385,10 @@
 </div>
 
 <div class="facts">
-  <div><b>25</b><span>отзывов на 2ГИС</span></div>
-  <div><b>30</b><span>фотографий работ</span></div>
-  <div><b>3</b><span>парковки у здания</span></div>
-  <div><b>9 мин</b><span>от остановки пешком</span></div>
+  <div><b><span class="count" data-to="25">0</span></b><span>отзывов на 2ГИС</span></div>
+  <div><b><span class="count" data-to="30">0</span></b><span>фотографий работ</span></div>
+  <div><b><span class="count" data-to="3">0</span></b><span>парковки у здания</span></div>
+  <div><b><span class="count" data-to="9">0</span> мин</b><span>от остановки пешком</span></div>
 </div>
 
 <section class="sec" id="services">
@@ -427,9 +463,66 @@
   </div>
 </section>
 
+<section class="sec" id="calc" style="border-top:1px solid var(--line)">
+  <div class="sec-head">
+    <div class="kicker"><i></i><span class="micro">( 03 ) — Калькулятор</span></div>
+    <div class="lead" style="max-width:34ch">Прикиньте порядок цен до звонка. Точная сумма — после осмотра: зависит от повреждений и деталей.</div>
+  </div>
+
+  <div class="calc-wrap">
+    <div>
+      <div class="calc-field">
+        <label class="micro-lite" for="cw">Что нужно сделать</label>
+        <select id="cw">
+          <option value="6500|2|el">Покраска элемента</option>
+          <option value="4500|2|el">Кузовной ремонт элемента</option>
+          <option value="9000|1|car">Полировка кузова</option>
+          <option value="26000|3|car">Ремонт двигателя</option>
+          <option value="4000|1|el">Ходовая и подвеска</option>
+          <option value="20000|3|car">Ремонт АКПП</option>
+        </select>
+      </div>
+
+      <div class="calc-field" id="count-field">
+        <label class="micro-lite" for="cc">Элементов <span id="cc-val">1</span></label>
+        <input type="range" id="cc" min="1" max="6" value="1" step="1" aria-label="Количество элементов">
+      </div>
+
+      <div class="calc-field">
+        <label class="micro-lite" for="cclass">Класс автомобиля</label>
+        <select id="cclass">
+          <option value="1">Бюджетный / отечественный</option>
+          <option value="1.2">Иномарка C-класса</option>
+          <option value="1.45">Кроссовер / бизнес</option>
+          <option value="1.7">Премиум</option>
+        </select>
+      </div>
+
+      <div class="calc-field">
+        <label class="micro-lite" for="curg">Сроки</label>
+        <select id="curg">
+          <option value="1">Обычные</option>
+          <option value="1.25">Срочно</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="calc-result">
+      <div class="micro-lite">Ориентировочно</div>
+      <b id="calc-sum">6 500 – 8 800 ₽</b>
+      <div class="calc-meta">
+        <span id="calc-term">2 дня</span>
+        <span>работа без запчастей</span>
+      </div>
+      <a class="pill solid" href="#book">Записаться на осмотр</a>
+      <p class="micro-lite" style="margin:14px 0 0;line-height:1.5">Расчёт демонстрационный: прайса в карточке 2ГИС нет, точную сумму назовут после осмотра.</p>
+    </div>
+  </div>
+</section>
+
 <section class="sec" id="works" style="border-top:1px solid var(--line)">
   <div class="sec-head">
-    <div class="kicker"><i></i><span class="micro">( 03 ) — Работы</span></div>
+    <div class="kicker"><i></i><span class="micro">( 04 ) — Работы</span></div>
     <div class="lead" style="max-width:34ch">Фотографии из цеха: как выглядит процесс, а не только результат. Всего в карточке 30 снимков.</div>
   </div>
 
@@ -450,28 +543,28 @@
 
 <section class="sec" id="approach" style="border-top:1px solid var(--line);padding-top:clamp(60px,8vw,120px)">
   <div class="sec-head">
-    <div class="kicker"><i></i><span class="micro">( 04 ) — Как работаем</span></div>
+    <div class="kicker"><i></i><span class="micro">( 05 ) — Как работаем</span></div>
     <div class="lead" style="max-width:32ch">Сначала разбираем и показываем, что повреждено. Потом считаем. И только потом делаем.</div>
   </div>
 
   <div class="cols3">
     <div class="col">
-      <div class="thumb"><img src="assets/a1.jpg" alt="Отремонтированное крыло автомобиля крупным планом"></div>
+      <div class="thumb"><img src="assets/g3.jpg" alt="Автомобиль с разобранной передней частью в цеху"></div>
       <span class="num micro-lite">01</span>
       <h3>Разбор и дефектовка</h3>
       <p>Снимаем навесное, находим скрытые повреждения и составляем список работ. Клиент видит, из чего складывается смета.</p>
     </div>
     <div class="col">
-      <div class="thumb"><img src="assets/a2.jpg" alt="Двигатель на стенде после разборки"></div>
+      <div class="thumb"><img src="assets/engine-gen.jpg" alt="Механик собирает двигатель автомобиля"></div>
       <span class="num micro-lite">02</span>
       <h3>Работа с агрегатом</h3>
       <p>Расточка, гильзовка, шлифовка, опрессовка — с подбором запчастей из наличия или под заказ.</p>
     </div>
     <div class="col">
-      <div class="thumb"><img src="assets/a3.jpg" alt="Кузовные работы: автомобиль с открытой дверью"></div>
+      <div class="thumb"><img src="assets/booth.jpg" alt="Покрасочная камера автосервиса"></div>
       <span class="num micro-lite">03</span>
-      <h3>Сборка и проверка</h3>
-      <p>Собираем, регулируем углы установки колёс и отдаём машину с перечнем выполненных работ.</p>
+      <h3>Покраска и сборка</h3>
+      <p>Готовим поверхность, наносим эмаль в камере, собираем и отдаём машину с перечнем работ.</p>
     </div>
   </div>
 </section>
@@ -495,7 +588,7 @@
 
 <section class="sec" style="border-top:1px solid var(--line)">
   <div class="sec-head">
-    <div class="kicker"><i></i><span class="micro">( 05 ) — Марки</span></div>
+    <div class="kicker"><i></i><span class="micro">( 06 ) — Марки</span></div>
     <div class="lead" style="max-width:34ch">Подбираем запчасти и расходники по VIN для европейских, азиатских и китайских марок.</div>
   </div>
   <div class="brands">
@@ -512,7 +605,7 @@
 
 <section class="sec" id="reviews" style="border-top:1px solid var(--line)">
   <div class="sec-head">
-    <div class="kicker"><i></i><span class="micro">( 06 ) — Отзывы</span></div>
+    <div class="kicker"><i></i><span class="micro">( 07 ) — Отзывы</span></div>
     <div class="lead" style="max-width:32ch">4.6 из 5 по 30 оценкам в 2ГИС. Отзывы не редактируем — приводим как есть.</div>
   </div>
 
@@ -563,7 +656,7 @@
 
 <section class="sec faq" id="faq" style="border-top:1px solid var(--line)">
   <div class="sec-head">
-    <div class="kicker"><i></i><span class="micro">( 07 ) — Вопросы</span></div>
+    <div class="kicker"><i></i><span class="micro">( 08 ) — Вопросы</span></div>
     <div class="lead" style="max-width:30ch">Не нашли свой вопрос? Позвоните — ответим без скриптов.</div>
   </div>
 
@@ -589,7 +682,7 @@
 
 <section class="sec" id="route" style="border-top:1px solid var(--line)">
   <div class="sec-head">
-    <div class="kicker"><i></i><span class="micro">( 08 ) — Как добраться</span></div>
+    <div class="kicker"><i></i><span class="micro">( 09 ) — Как добраться</span></div>
     <div class="lead" style="max-width:34ch">Центральный район Тулы, проезд Некрасова, 6. Въезд с проезда, парковка перед зданием.</div>
   </div>
 
@@ -614,7 +707,7 @@
 <section class="sec" id="book" style="border-top:1px solid var(--line)">
   <div class="book-grid">
     <div>
-      <div class="kicker" style="margin-bottom:26px"><i></i><span class="micro">( 09 ) — Связь</span></div>
+      <div class="kicker" style="margin-bottom:26px"><i></i><span class="micro">( 10 ) — Связь</span></div>
       <h2 class="statement" style="font-size:clamp(28px,3.8vw,54px)">Оставьте номер —<br>перезвоним в рабочее время</h2>
       <div style="margin-top:34px;display:grid;gap:10px" class="micro-lite">
         <div>Тула, проезд Некрасова, 6 · 1 этаж</div>
@@ -683,18 +776,18 @@
 
   function fitWordmark(){
     if(!wm) return;
+    var inner = wm.firstElementChild || wm;
     var box = wm.clientWidth;
     if(!box) return;
-    wm.style.position = 'absolute';
-    wm.style.visibility = 'hidden';
-    wm.style.width = 'auto';
+    inner.style.fontSize = '100px';
     wm.style.fontSize = '100px';
-    var textW = wm.offsetWidth;
-    wm.style.position = '';
-    wm.style.visibility = '';
-    wm.style.width = '';
+    wm.style.display = 'inline-block';
+    var textW = inner.offsetWidth;
+    wm.style.display = '';
     if(textW > 0){
-      wm.style.fontSize = (100 * box / textW * 0.965).toFixed(2) + 'px';
+      var size = 100 * box / textW * 0.96;
+      wm.style.fontSize = size.toFixed(2) + 'px';
+      inner.style.fontSize = 'inherit';
     }
   }
   fitWordmark();
@@ -749,6 +842,113 @@
         : 'Свернуть отзывы <span aria-hidden="true">↑</span>';
     });
   }
+
+  /* ---------- scroll effects ---------- */
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var prog = document.getElementById('scroll-progress');
+  var px = document.querySelector('.parallax');
+  var ticking = false;
+
+  function onScroll(){
+    var y = window.scrollY;
+    if(prog){
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      prog.style.width = (max > 0 ? (y / max * 100) : 0) + '%';
+    }
+    if(px && !reduced && y < window.innerHeight * 1.3){
+      px.style.transform = 'translate3d(0,' + (y * 0.12).toFixed(1) + 'px,0) scale(1.06)';
+    }
+    ticking = false;
+  }
+  window.addEventListener('scroll', function(){
+    if(!ticking){ ticking = true; requestAnimationFrame(onScroll); }
+  }, {passive:true});
+  onScroll();
+
+  var targets = document.querySelectorAll('.sec-head, .facts > div, .list .item, .gallery figure, .cols3 .col, .rev-agg, .reviews, .brands span, .route-grid > *, .q, .calc-wrap > *, .quote blockquote');
+  if(!reduced && 'IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, {threshold:.04, rootMargin:'0px 0px -2% 0px'});
+
+    [].forEach.call(targets, function(el, i){
+      var r = el.getBoundingClientRect();
+      if(r.top < window.innerHeight * 0.95){ return; }
+      el.classList.add('reveal');
+      el.style.transitionDelay = ((i % 4) * 45) + 'ms';
+      io.observe(el);
+    });
+  }
+
+  /* ---------- counters ---------- */
+  var counters = document.querySelectorAll('.count');
+  function animateCount(el){
+    var to = parseFloat(el.getAttribute('data-to'));
+    var dec = parseInt(el.getAttribute('data-dec') || '0', 10);
+    var start = null, dur = 1400;
+    function fmt(v){
+      return dec ? v.toFixed(dec).replace('.', ',') : String(Math.round(v));
+    }
+    function step(t){
+      if(start === null) start = t;
+      var p = Math.min(1, (t - start) / dur);
+      var eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = fmt(to * eased);
+      if(p < 1) requestAnimationFrame(step); else el.textContent = fmt(to);
+    }
+    if(reduced){ el.textContent = fmt(to); return; }
+    requestAnimationFrame(step);
+  }
+  if('IntersectionObserver' in window && !reduced){
+    var cio = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){ animateCount(e.target); cio.unobserve(e.target); }
+      });
+    }, {threshold:.6});
+    [].forEach.call(counters, function(c){ cio.observe(c); });
+  } else {
+    [].forEach.call(counters, function(c){
+      var to = parseFloat(c.getAttribute('data-to'));
+      var dec = parseInt(c.getAttribute('data-dec') || '0', 10);
+      c.textContent = dec ? to.toFixed(dec).replace('.', ',') : String(to);
+    });
+  }
+
+  /* ---------- calculator ---------- */
+  var cw = document.getElementById('cw');
+  var cc = document.getElementById('cc');
+  var ccVal = document.getElementById('cc-val');
+  var countField = document.getElementById('count-field');
+  var cclass = document.getElementById('cclass');
+  var curg = document.getElementById('curg');
+  var sumOut = document.getElementById('calc-sum');
+  var termOut = document.getElementById('calc-term');
+
+  function money(n){ return new Intl.NumberFormat('ru-RU').format(Math.round(n / 100) * 100) + ' ₽'; }
+  function plural(n, one, few, many){
+    var m10 = n % 10, m100 = n % 100;
+    if(m10 === 1 && m100 !== 11) return one;
+    if(m10 >= 2 && m10 <= 4 && (m100 < 10 || m100 >= 20)) return few;
+    return many;
+  }
+  function recalc(){
+    var parts = cw.value.split('|');
+    var base = parseFloat(parts[0]), days = parseFloat(parts[1]), unit = parts[2];
+    var count = unit === 'el' ? parseInt(cc.value, 10) : 1;
+    countField.style.display = unit === 'el' ? '' : 'none';
+    ccVal.textContent = cc.value;
+    var total = base * count * parseFloat(cclass.value) * parseFloat(curg.value);
+    sumOut.textContent = money(total * 0.9) + ' – ' + money(total * 1.25);
+    var d = Math.max(1, Math.round(days * (unit === 'el' ? Math.ceil(count / 2) : 1)));
+    termOut.textContent = 'срок ' + d + ' ' + plural(d, 'день', 'дня', 'дней');
+  }
+  [cw, cc, cclass, curg].forEach(function(el){
+    el.addEventListener('input', recalc);
+    el.addEventListener('change', recalc);
+  });
+  recalc();
 
   var form = document.getElementById('bk-form');
   var ok = document.getElementById('m-ok');
