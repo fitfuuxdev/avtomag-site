@@ -224,6 +224,36 @@
   .reveal.in{opacity:1;transform:none}
   .d1{transition-delay:.09s}.d2{transition-delay:.18s}.d3{transition-delay:.27s}
 
+  /* custom dropdown */
+  .calc-label{display:block;margin-bottom:9px}
+  .dd{position:relative}
+  .dd-btn{
+    width:100%;display:flex;justify-content:space-between;align-items:center;gap:14px;
+    background:var(--black-2);border:1px solid var(--line);color:var(--white);
+    padding:13px 14px;font:inherit;font-size:15px;text-align:left;cursor:pointer;
+    transition:border-color .2s,background .2s;border-radius:2px;
+  }
+  .dd-btn:hover{border-color:rgba(244,241,234,.38)}
+  .dd-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .dd-chev{
+    flex:0 0 auto;width:7px;height:7px;border-right:1px solid #9E958B;border-bottom:1px solid #9E958B;
+    transform:rotate(45deg) translateY(-2px);transition:transform .25s
+  }
+  .dd.open .dd-chev{transform:rotate(-135deg) translateY(-2px)}
+  .dd-list{
+    position:absolute;left:0;right:0;top:calc(100% + 5px);z-index:30;background:#1E1A16;
+    border:1px solid rgba(244,241,234,.2);margin:0;padding:4px;list-style:none;display:none;
+    max-height:280px;overflow:auto;box-shadow:0 18px 40px rgba(0,0,0,.45)
+  }
+  .dd.open .dd-list{display:block;animation:ddIn .18s ease both}
+  @keyframes ddIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+  .dd-list li{
+    padding:10px 12px;font-size:14.5px;color:#DDD5CA;cursor:pointer;display:flex;
+    justify-content:space-between;gap:12px;outline:none
+  }
+  .dd-list li:hover,.dd-list li:focus{background:rgba(244,241,234,.09);color:#fff}
+  .dd-list li[aria-selected="true"]{color:#fff}
+  .dd-list li[aria-selected="true"]::after{content:"✓";color:var(--accent);font-size:12px;line-height:1.4}
   /* calculator */
   .calc-wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(26px,5vw,70px);align-items:start}
   .calc-field{margin-bottom:22px}
@@ -326,7 +356,7 @@
     .facts > div:nth-child(1),.facts > div:nth-child(2){border-bottom:1px solid var(--line)}
   }
   @media (max-width:900px){
-    .two-col,.book-grid,.cols3,.quotes,.route-grid{grid-template-columns:1fr}
+    .two-col,.book-grid,.cols3,.quotes,.route-grid,.calc-wrap{grid-template-columns:1fr}
     .item{grid-template-columns:34px 1fr auto;gap:12px}
     .item .desc{grid-column:2/4;font-size:12.5px;margin-top:4px}
     .item .arrow{display:none}
@@ -558,42 +588,58 @@
   <div class="calc-wrap">
     <div>
       <div class="calc-field">
-        <label class="micro-lite" for="cw">Что нужно сделать</label>
-        <select id="cw">
-          <option value="6500|2|el">Покраска элемента</option>
-          <option value="4500|2|el">Кузовной ремонт элемента</option>
-          <option value="9000|1|car">Полировка кузова</option>
-          <option value="26000|3|car">Ремонт двигателя</option>
-          <option value="4000|1|el">Ходовая и подвеска</option>
-          <option value="20000|3|car">Ремонт АКПП</option>
-        </select>
+        <div class="micro-lite calc-label" id="lbl-work">Что нужно сделать</div>
+        <div class="dd" data-name="work" data-value="6500|2|el">
+          <button class="dd-btn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="lbl-work">
+            <span class="dd-val">Покраска элемента</span><i class="dd-chev" aria-hidden="true"></i>
+          </button>
+          <ul class="dd-list" role="listbox" aria-labelledby="lbl-work">
+            <li role="option" data-v="6500|2|el" aria-selected="true">Покраска элемента</li>
+            <li role="option" data-v="4500|2|el" aria-selected="false">Кузовной ремонт элемента</li>
+            <li role="option" data-v="9000|1|car" aria-selected="false">Полировка кузова</li>
+            <li role="option" data-v="26000|3|car" aria-selected="false">Ремонт двигателя</li>
+            <li role="option" data-v="4000|1|el" aria-selected="false">Ходовая и подвеска</li>
+            <li role="option" data-v="20000|3|car" aria-selected="false">Ремонт АКПП</li>
+          </ul>
+        </div>
       </div>
 
       <div class="calc-field" id="count-field">
-        <label class="micro-lite" for="cc">Элементов <span id="cc-val">1</span></label>
+        <label class="micro-lite calc-label" for="cc">Элементов <span id="cc-val">1</span></label>
         <input type="range" id="cc" min="1" max="6" value="1" step="1" aria-label="Количество элементов">
       </div>
 
       <div class="calc-field">
-        <label class="micro-lite" for="cclass">Класс автомобиля</label>
-        <select id="cclass">
-          <option value="1">Бюджетный / отечественный</option>
-          <option value="1.2">Иномарка C-класса</option>
-          <option value="1.45">Кроссовер / бизнес</option>
-          <option value="1.7">Премиум</option>
-        </select>
+        <div class="micro-lite calc-label" id="lbl-class">Класс автомобиля</div>
+        <div class="dd" data-name="cls" data-value="1">
+          <button class="dd-btn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="lbl-class">
+            <span class="dd-val">Бюджетный / отечественный</span><i class="dd-chev" aria-hidden="true"></i>
+          </button>
+          <ul class="dd-list" role="listbox" aria-labelledby="lbl-class">
+            <li role="option" data-v="1" aria-selected="true">Бюджетный / отечественный</li>
+            <li role="option" data-v="1.2" aria-selected="false">Иномарка C-класса</li>
+            <li role="option" data-v="1.45" aria-selected="false">Кроссовер / бизнес</li>
+            <li role="option" data-v="1.7" aria-selected="false">Премиум</li>
+          </ul>
+        </div>
       </div>
 
       <div class="calc-field">
-        <label class="micro-lite" for="curg">Сроки</label>
-        <select id="curg">
-          <option value="1">Обычные</option>
-          <option value="1.25">Срочно</option>
-        </select>
+        <div class="micro-lite calc-label" id="lbl-urg">Сроки</div>
+        <div class="dd" data-name="urg" data-value="1">
+          <button class="dd-btn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="lbl-urg">
+            <span class="dd-val">Обычные</span><i class="dd-chev" aria-hidden="true"></i>
+          </button>
+          <ul class="dd-list" role="listbox" aria-labelledby="lbl-urg">
+            <li role="option" data-v="1" aria-selected="true">Обычные</li>
+            <li role="option" data-v="1.25" aria-selected="false">Срочно</li>
+          </ul>
+        </div>
       </div>
     </div>
 
     <div class="calc-result">
+
       <div class="micro-lite">Ориентировочно</div>
       <b id="calc-sum">6 500 – 8 800 ₽</b>
       <div class="calc-meta">
@@ -1061,14 +1107,13 @@
     boot();
   }
   /* ---------- calculator ---------- */
-  var cw = document.getElementById('cw');
   var cc = document.getElementById('cc');
   var ccVal = document.getElementById('cc-val');
   var countField = document.getElementById('count-field');
-  var cclass = document.getElementById('cclass');
-  var curg = document.getElementById('curg');
   var sumOut = document.getElementById('calc-sum');
   var termOut = document.getElementById('calc-term');
+  var dds = document.querySelectorAll('.dd');
+  var ddValues = { work: '6500|2|el', cls: '1', urg: '1' };
 
   function money(n){ return new Intl.NumberFormat('ru-RU').format(Math.round(n / 100) * 100) + ' ₽'; }
   function plural(n, one, few, many){
@@ -1078,22 +1123,83 @@
     return many;
   }
   function recalc(){
-    var parts = cw.value.split('|');
+    var parts = ddValues.work.split('|');
     var base = parseFloat(parts[0]), days = parseFloat(parts[1]), unit = parts[2];
     var count = unit === 'el' ? parseInt(cc.value, 10) : 1;
     countField.style.display = unit === 'el' ? '' : 'none';
     ccVal.textContent = cc.value;
-    var total = base * count * parseFloat(cclass.value) * parseFloat(curg.value);
+    var total = base * count * parseFloat(ddValues.cls) * parseFloat(ddValues.urg);
     sumOut.textContent = money(total * 0.9) + ' – ' + money(total * 1.25);
     var d = Math.max(1, Math.round(days * (unit === 'el' ? Math.ceil(count / 2) : 1)));
     termOut.textContent = 'срок ' + d + ' ' + plural(d, 'день', 'дня', 'дней');
   }
-  [cw, cc, cclass, curg].forEach(function(el){
-    el.addEventListener('input', recalc);
-    el.addEventListener('change', recalc);
-  });
-  recalc();
 
+  function closeAll(except){
+    [].forEach.call(dds, function(d){
+      if(d !== except){
+        d.classList.remove('open');
+        d.querySelector('.dd-btn').setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+
+  [].forEach.call(dds, function(dd){
+    var btn = dd.querySelector('.dd-btn');
+    var list = dd.querySelector('.dd-list');
+    var out = dd.querySelector('.dd-val');
+    var name = dd.getAttribute('data-name');
+    [].forEach.call(list.children, function(li){ li.tabIndex = -1; });
+
+    function pick(li){
+      [].forEach.call(list.children, function(x){ x.setAttribute('aria-selected', 'false'); });
+      li.setAttribute('aria-selected', 'true');
+      ddValues[name] = li.getAttribute('data-v');
+      dd.setAttribute('data-value', ddValues[name]);
+      out.textContent = li.textContent;
+      dd.classList.remove('open');
+      btn.setAttribute('aria-expanded', 'false');
+      btn.focus();
+      recalc();
+    }
+
+    btn.addEventListener('click', function(e){
+      e.stopPropagation();
+      var open = !dd.classList.contains('open');
+      closeAll(dd);
+      dd.classList.toggle('open', open);
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if(open){
+        var cur = list.querySelector('[aria-selected="true"]') || list.firstElementChild;
+        cur.focus();
+      }
+    });
+    btn.addEventListener('keydown', function(e){
+      if(e.key === 'ArrowDown' || e.key === 'Enter' || e.key === ' '){
+        e.preventDefault();
+        dd.classList.add('open');
+        btn.setAttribute('aria-expanded', 'true');
+        (list.querySelector('[aria-selected="true"]') || list.firstElementChild).focus();
+      }
+    });
+    list.addEventListener('click', function(e){
+      var li = e.target.closest ? e.target.closest('li[role="option"]') : null;
+      if(li) pick(li);
+    });
+    list.addEventListener('keydown', function(e){
+      var items = [].slice.call(list.children);
+      var idx = items.indexOf(document.activeElement);
+      if(e.key === 'ArrowDown'){ e.preventDefault(); (items[idx + 1] || items[0]).focus(); }
+      else if(e.key === 'ArrowUp'){ e.preventDefault(); (items[idx - 1] || items[items.length - 1]).focus(); }
+      else if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); if(document.activeElement.matches('li')) pick(document.activeElement); }
+      else if(e.key === 'Escape'){ dd.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); btn.focus(); }
+    });
+  });
+
+  document.addEventListener('click', function(){ closeAll(null); });
+
+  cc.addEventListener('input', recalc);
+  cc.addEventListener('change', recalc);
+  recalc();
   var form = document.getElementById('bk-form');
   var ok = document.getElementById('m-ok');
   form.addEventListener('submit', function(e){
