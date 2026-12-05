@@ -74,13 +74,9 @@
   .hero{min-height:100svh;position:relative;display:flex;flex-direction:column;justify-content:center;padding:0 var(--pad)}
   .wordmark{
     margin:0;font-size:19vw;line-height:.86;letter-spacing:-.055em;font-weight:700;
-    text-align:center;white-space:nowrap;
-    background-image:url("assets/hero.jpg");
-    background-size:cover;background-position:center 45%;
-    -webkit-background-clip:text;background-clip:text;color:transparent;
-    animation:drift 26s ease-in-out infinite alternate;padding:0 0 .06em;
+    text-align:center;white-space:nowrap;color:#fff;padding:0 0 .04em;
   }
-  @keyframes drift{from{background-position:50% 40%}to{background-position:50% 62%}}
+  .hero-line{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:clamp(14px,2.5vw,28px);padding-top:12px}
   .hero-mid{position:absolute;left:var(--pad);right:var(--pad);bottom:calc(var(--pad) + 34px);display:flex;justify-content:space-between;align-items:flex-end;gap:20px}
   .hero-strip{
     position:absolute;left:var(--pad);right:var(--pad);bottom:var(--pad);display:flex;justify-content:space-between;
@@ -294,6 +290,10 @@
 
 <header class="hero" id="top">
   <h1 class="wordmark">АВТОМАГ</h1>
+  <div class="hero-line">
+    <span class="micro-lite">Кузовной ремонт · двигатели · Тула</span>
+    <span class="micro-lite">4.6 на 2ГИС · 30 оценок</span>
+  </div>
   <div class="hero-mid">
     <a class="pill solid" href="#book">Записаться на осмотр <span aria-hidden="true">→</span></a>
     <div class="micro-lite" style="text-align:right">Кузов · двигатель · АКПП<br>ходовая · тюнинг · шины</div>
