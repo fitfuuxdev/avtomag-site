@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>АвтоМаг — автотехцентр в Туле · кузовной ремонт, двигатели, АКПП</title>
+<meta name="description" content="Автотехцентр «АвтоМаг» в Туле: кузовной ремонт и покраска, ремонт двигателей и АКПП, ходовая, тюнинг, шиномонтаж, запчасти. Проезд Некрасова, 6. +7 903 843-46-00.">
+<style>
+  :root{
+    --black:#000;
+    --white:#fff;
+    --grey:#8A8A8A;
+    --line:rgba(255,255,255,.18);
+    --pad:clamp(18px,3.4vw,52px);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--black);color:var(--white);
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
+    font-size:16px;line-height:1.45;font-weight:500;
+    -webkit-font-smoothing:antialiased;overflow-x:hidden;
+  }
+  img{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+  ::selection{background:#fff;color:#000}
+
+  .micro{font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;line-height:1.35}
+  .micro-lite{font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;color:var(--grey);line-height:1.45}
+
+  /* hud */
+  .hud{
+    position:fixed;inset:0 0 auto 0;z-index:60;display:flex;align-items:flex-start;justify-content:space-between;
+    padding:var(--pad);pointer-events:none;mix-blend-mode:difference;color:#fff;
+  }
+  .hud > *{pointer-events:auto}
+  .hud-left{display:flex;flex-direction:column;gap:14px;max-width:34ch}
+  .hud-left p{margin:0;font-size:13px;line-height:1.35;letter-spacing:-.01em;transition:opacity .3s,visibility .3s}
+  .hud.scrolled .hud-left p{opacity:0;visibility:hidden}
+  .hud-right{display:flex;align-items:center;gap:26px}
+  .menu-btn{display:flex;flex-direction:column;gap:5px;align-items:flex-end}
+  .menu-btn .micro{background:none;height:auto;width:auto}
+  .menu-btn span{display:block;height:2px;background:#fff;width:26px;transition:transform .3s,width .3s}
+  .menu-btn:hover span:last-child{width:16px}
+  .pill{
+    display:inline-flex;align-items:center;gap:10px;border:1px solid #fff;border-radius:999px;
+    padding:11px 18px;font-size:10px;letter-spacing:.13em;text-transform:uppercase;font-weight:700;
+    transition:background .2s,color .2s;white-space:nowrap;
+  }
+  .pill:hover{background:#fff;color:#000}
+  .pill.solid{background:#fff;color:#000}
+  .pill.solid:hover{background:transparent;color:#fff}
+
+  /* menu overlay */
+  .overlay{
+    position:fixed;inset:0;z-index:80;background:#000;color:#fff;display:flex;flex-direction:column;
+    justify-content:space-between;padding:var(--pad);
+    clip-path:inset(0 0 100% 0);transition:clip-path .55s cubic-bezier(.76,0,.24,1);visibility:hidden;
+  }
+  .overlay.open{clip-path:inset(0 0 0 0);visibility:visible}
+  .overlay-top{display:flex;justify-content:space-between;align-items:flex-start}
+  .nav-big{display:flex;flex-direction:column;gap:2px;margin:0;padding:0;list-style:none}
+  .nav-big a{
+    display:flex;align-items:baseline;gap:18px;font-size:clamp(34px,7vw,86px);line-height:1.02;
+    letter-spacing:-.04em;font-weight:700;padding:4px 0;transition:opacity .2s,transform .3s;
+  }
+  .nav-big a span.idx{font-size:10px;font-weight:500;letter-spacing:.14em;color:var(--grey);transform:translateY(-.9em)}
+  .nav-big a:hover{transform:translateX(12px)}
+  .overlay-bottom{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:18px}
+
+  /* hero */
+  .hero{min-height:100svh;position:relative;display:flex;flex-direction:column;justify-content:center;padding:0 var(--pad)}
+  .wordmark{
+    margin:0;font-size:19vw;line-height:.86;letter-spacing:-.055em;font-weight:700;
+    text-align:center;white-space:nowrap;
+    background-image:url("assets/hero-bw.jpg");
+    background-size:cover;background-position:center 42%;
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    animation:drift 26s ease-in-out infinite alternate;padding:0 0 .06em;
+  }
+  @keyframes drift{from{background-position:50% 38%}to{background-position:50% 60%}}
+  .hero-mid{position:absolute;left:var(--pad);right:var(--pad);bottom:calc(var(--pad) + 34px);display:flex;justify-content:space-between;align-items:flex-end;gap:20px}
+  .hero-strip{
+    position:absolute;left:var(--pad);right:var(--pad);bottom:var(--pad);display:flex;justify-content:space-between;
+    align-items:flex-end;gap:18px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:12px;
+  }
+  .socials{display:flex;gap:14px;align-items:center}
+  .socials a:hover{color:var(--grey)}
+
+  /* sections */
+  .sec{padding:clamp(90px,13vw,210px) var(--pad)}
+  .sec-head{display:flex;justify-content:space-between;gap:30px;align-items:flex-start;margin-bottom:clamp(40px,6vw,90px)}
+  .kicker{display:flex;align-items:center;gap:10px}
+  .kicker i{display:block;width:26px;height:1px;background:#fff}
+  h2.statement{font-size:clamp(30px,5.4vw,84px);line-height:1.02;letter-spacing:-.045em;font-weight:700;margin:0;max-width:22ch}
+  .lead{font-size:clamp(16px,1.5vw,21px);line-height:1.5;color:#C9C9C9;max-width:46ch;margin:0;letter-spacing:-.01em}
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,100px);align-items:start}
+
+  /* band */
+  .band{position:relative;height:clamp(340px,72vh,760px);overflow:hidden;background:#0A0A0A}
+  .band img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.08)}
+  .band::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,.12) 40%,rgba(0,0,0,.6))}
+  .band-meta{position:absolute;inset:auto var(--pad) var(--pad);display:flex;justify-content:space-between;align-items:flex-end;z-index:2;gap:20px}
+
+  /* list */
+  .list{border-top:1px solid var(--line)}
+  .item{
+    display:grid;grid-template-columns:64px 1.1fr 1fr auto 26px;gap:18px;align-items:center;
+    padding:clamp(18px,2.2vw,30px) 0;border-bottom:1px solid var(--line);
+    transition:background .2s,color .2s,padding .25s;position:relative;
+  }
+  .item .n{font-size:9.5px;letter-spacing:.14em;color:var(--grey);font-weight:700}
+  .item .name{font-size:clamp(20px,2.6vw,34px);letter-spacing:-.03em;font-weight:700;line-height:1.1}
+  .item .desc{font-size:13px;color:#A8A8A8;line-height:1.4;max-width:34ch}
+  .item .price{font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:#C9C9C9;white-space:nowrap}
+  .item .arrow{font-size:16px;color:var(--grey);transition:transform .2s,color .2s}
+  .item:hover{background:#fff;color:#000;padding-left:14px;padding-right:14px}
+  .item:hover .desc{color:#3A3A3A}
+  .item:hover .n,.item:hover .arrow,.item:hover .price{color:#000}
+  .item:hover .arrow{transform:translateX(5px)}
+  .list-foot{display:flex;justify-content:space-between;align-items:center;margin-top:26px;gap:20px;flex-wrap:wrap}
+
+  /* approach */
+  .cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,3vw,54px)}
+  .col h3{font-size:15px;margin:0 0 10px;letter-spacing:-.01em;font-weight:700}
+  .col p{margin:0;font-size:13.5px;line-height:1.55;color:#A8A8A8}
+  .col .num{display:block;margin-bottom:26px}
+  .col .thumb{margin-bottom:22px;overflow:hidden;height:210px;background:#111}
+  .col .thumb img{width:100%;height:100%;object-fit:cover;filter:grayscale(1);transition:transform .6s,filter .4s}
+  .col:hover .thumb img{transform:scale(1.05);filter:grayscale(1) contrast(1.12)}
+
+  /* quote */
+  .quote{padding:clamp(80px,12vw,190px) var(--pad);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .quote blockquote{margin:0;font-size:clamp(24px,4.2vw,60px);line-height:1.08;letter-spacing:-.04em;font-weight:700;max-width:26ch}
+  .quote .who{margin-top:26px}
+
+  /* faq */
+  .faq{border-top:1px solid var(--line)}
+  .q{border-bottom:1px solid var(--line)}
+  .q-head{
+    width:100%;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px 0;text-align:left;
+    font-size:clamp(16px,1.9vw,23px);letter-spacing:-.02em;font-weight:700;
+  }
+  .q-head span.sign{font-size:22px;font-weight:400;transition:transform .3s;flex:0 0 auto}
+  .q.open .sign{transform:rotate(45deg)}
+  .q-body{overflow:hidden;height:0;transition:height .35s ease}
+  .q-body p{margin:0 0 26px;font-size:14px;line-height:1.6;color:#A8A8A8;max-width:62ch}
+
+  /* booking */
+  .book-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,90px)}
+  form{display:grid;gap:26px;margin-top:8px}
+  .fld label{display:block;margin-bottom:8px}
+  .fld input,.fld textarea{
+    width:100%;background:transparent;border:0;border-bottom:1px solid rgba(255,255,255,.3);color:#fff;
+    font:inherit;font-size:17px;padding:8px 0 12px;letter-spacing:-.01em;
+  }
+  .fld input::placeholder,.fld textarea::placeholder{color:#6E6E6E}
+  .fld input:focus,.fld textarea:focus{outline:none;border-color:#fff}
+  .fld .err{display:none;color:#FF6A13;font-size:11px;letter-spacing:.1em;text-transform:uppercase;margin-top:8px}
+  .fld.invalid input{border-color:#FF6A13}
+  .fld.invalid .err{display:block}
+  .ok{display:none;border:1px solid #fff;padding:18px 20px;font-size:13.5px;line-height:1.5}
+  .ok.show{display:block}
+
+  footer{border-top:1px solid var(--line);padding:clamp(70px,10vw,140px) var(--pad) var(--pad)}
+  .foot-big{font-size:clamp(44px,11.5vw,190px);line-height:.86;letter-spacing:-.055em;font-weight:700;margin:0 0 clamp(30px,5vw,60px)}
+  .foot-row{display:flex;justify-content:space-between;gap:26px;flex-wrap:wrap;align-items:flex-end;border-top:1px solid var(--line);padding-top:18px}
+  .foot-links{display:flex;gap:28px;flex-wrap:wrap}
+
+  a:focus-visible,button:focus-visible{outline:2px solid #fff;outline-offset:4px}
+
+  @media (max-width:900px){
+    .two-col,.book-grid,.cols3{grid-template-columns:1fr}
+    .item{grid-template-columns:34px 1fr auto;gap:12px}
+    .item .desc{grid-column:2/4;font-size:12.5px;margin-top:4px}
+    .item .arrow{display:none}
+    .item .price{text-align:right}
+    .hud-left p{display:none}
+    .band-meta{flex-direction:column;align-items:flex-start;gap:10px}
+    .hero-mid{position:static;margin-top:26px;flex-direction:column;align-items:flex-start}
+    .hero{padding-top:calc(var(--pad) + 70px);padding-bottom:calc(var(--pad) + 70px);min-height:auto;gap:10px}
+    .hero-strip{position:static;margin-top:34px}
+    .wordmark{font-size:clamp(38px,19vw,120px);white-space:nowrap;text-align:center}
+    .overlay-bottom{flex-direction:column}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *{animation:none!important;transition:none!important}
+  }
+</style>
+</head>
+<body>
+
+<div class="hud">
+  <div class="hud-left">
+    <p>Кузовной ремонт и техцентр.<br>Тула, проезд Некрасова, 6.</p>
+    <a class="pill" href="tel:+79038434600">Позвонить <span aria-hidden="true">→</span></a>
+  </div>
+  <div class="hud-right">
+    <button class="menu-btn" id="menu-open" aria-expanded="false" aria-controls="overlay">
+      <span class="micro">Меню</span><span></span><span></span>
+    </button>
+  </div>
+</div>
+
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-label="Меню сайта">
+  <div class="overlay-top">
+    <div class="micro-lite">Автотехцентр · Тула</div>
+    <button class="pill" id="menu-close">Закрыть <span aria-hidden="true">×</span></button>
+  </div>
+  <nav>
+    <ul class="nav-big">
+      <li><a href="#services"><span class="idx">01</span>Услуги</a></li>
+      <li><a href="#approach"><span class="idx">02</span>Как работаем</a></li>
+      <li><a href="#reviews"><span class="idx">03</span>Отзывы</a></li>
+      <li><a href="#faq"><span class="idx">04</span>Вопросы</a></li>
+      <li><a href="#book"><span class="idx">05</span>Контакты</a></li>
+    </ul>
+  </nav>
+  <div class="overlay-bottom">
+    <div class="micro-lite">10:00–18:00 · по предварительному звонку</div>
+    <div class="micro-lite">проезд Некрасова, 6</div>
+    <a class="micro-lite" href="tel:+79038434600">+7 903 843-46-00</a>
+  </div>
+</div>
+
+<header class="hero" id="top">
+  <h1 class="wordmark">АВТОМАГ</h1>
+  <div class="hero-mid">
+    <a class="pill solid" href="#book">Записаться на осмотр <span aria-hidden="true">→</span></a>
+    <div class="micro-lite" style="text-align:right">Кузов · двигатель · АКПП<br>ходовая · тюнинг · шины</div>
+  </div>
+  <div class="hero-strip">
+    <div class="micro-lite">Автотехцентр · ООО «АвтоМаг» · Тула</div>
+    <div class="socials micro-lite">
+      <a href="https://2gis.ru/tula/firm/70000001029095911" target="_blank" rel="noopener">4.6 на 2ГИС</a><span>/</span>
+      <a href="#services">Услуги</a><span>/</span>
+      <a href="tel:+79038434600">+7 903 843-46-00</a>
+    </div>
+  </div>
+</header>
+
+<section class="band">
+  <img src="assets/bay.jpg" alt="Автомобиль на подъёмнике в цеху АвтоМаг">
+  <div class="band-meta">
+    <div class="micro">( 01 ) — Цех</div>
+    <div class="micro" style="text-align:right">Кузовной ремонт и покраска<br>Восстановление геометрии · сварка</div>
+  </div>
+</section>
+
+<section class="sec" id="services">
+  <div class="sec-head">
+    <div class="kicker"><i></i><span class="micro">( 02 ) — Услуги</span></div>
+    <div class="lead" style="max-width:34ch">Восемь направлений в одном техцентре: от геометрии кузова до коробки и шин. Стоимость считаем после осмотра.</div>
+  </div>
+
+  <div class="list">
+    <a class="item" href="#book">
+      <span class="n">01</span>
+      <span class="name">Кузовной ремонт</span>
+      <span class="desc">Восстановление геометрии, покраска, полировка, ремонт вмятин, сварка</span>
+      <span class="price">по расчёту</span>
+      <span class="arrow" aria-hidden="true">→</span>
+    </a>
+    <a class="item" href="#book">
+      <span class="n">02</span>
+      <span class="name">Ремонт двигателей</span>
+      <span class="desc">Шлифовка, расточка, гильзовка, опрессовка — бензин и дизель</span>
+      <span class="price">по расчёту</span>
+      <span class="arrow" aria-hidden="true">→</span>
+    </a>
+    <a class="item" href="#book">
+      <span class="n">03</span>
+      <span class="name">АКПП и МКПП</span>
+      <span class="desc">Ремонт и замена агрегатов, в том числе срочные случаи</span>
+      <span class="price">по расчёту</span>
+      <span class="arrow" aria-hidden="true">→</span>
+    </a>
+    <a class="item" href="#book">
+      <span class="n">04</span>
+      <span class="name">Ходовая и подвеска</span>
+      <span class="desc">Диагностика, замена узлов, ремонт пневмоподвески, развал-схождение</span>
+      <span class="price">по расчёту</span>
+      <span class="arrow" aria-hidden="true">→</span>
+    </a>
+    <a class="item" href="#book">
+      <span class="n">05</span>
+      <span class="name">Тюнинг</span>
+      <span class="desc">Плёнка, перетяжка салона, тюнинг внедорожников и выхлопа, парктроники и камеры</span>
+      <span class="price">по расчёту</span>
+      <span class="arrow" aria-hidden="true">→</span>
+    </a>
+    <a class="item" href="#book">
+      <span class="n">06</span>
+      <span class="name">Шины и диски</span>
+      <span class="desc">Шиномонтаж, мотошиномонтаж, замена колодок, б/у шины</span>
+      <span class="price">по расчёту</span>
+      <span class="arrow" aria-hidden="true">→</span>
+    </a>
+    <a class="item" href="#book">
+      <span class="n">07</span>
+      <span class="name">Автозапчасти</span>
+      <span class="desc">Подбор и наличие для иномарок, включая китайские марки</span>
+      <span class="price">по расчёту</span>
+      <span class="arrow" aria-hidden="true">→</span>
+    </a>
+    <a class="item" href="#book">
+      <span class="n">08</span>
+      <span class="name">Диагностика и электрика</span>
+      <span class="desc">Компьютерная диагностика, автостёкла, климат, автосигнализации</span>
+      <span class="price">по расчёту</span>
+      <span class="arrow" aria-hidden="true">→</span>
+    </a>
+  </div>
+
+  <div class="list-foot">
+    <a class="pill" href="tel:+79038434600">Узнать стоимость <span aria-hidden="true">→</span></a>
+    <div class="micro-lite">( 08 )</div>
+    <div class="micro-lite"><a href="https://2gis.ru/tula/firm/70000001029095911" target="_blank" rel="noopener">4.6 · 30 оценок</a></div>
+  </div>
+</section>
+
+<section class="quote" id="reviews">
+  <div class="kicker" style="margin-bottom:clamp(26px,4vw,48px)"><i></i><span class="micro">( 03 ) — Отзыв</span></div>
+  <blockquote>«Был проездом в Туле, полетела коробка автомат. В сервисе в наличии оказалась коробка, поставили — и через пять часов уехал своим ходом».</blockquote>
+  <div class="who micro-lite">Александр Кожин · 2ГИС, 25 октября 2023</div>
+</section>
+
+<section class="sec" id="approach">
+  <div class="sec-head">
+    <div class="kicker"><i></i><span class="micro">( 04 ) — Как работаем</span></div>
+    <div class="lead" style="max-width:32ch">Сначала разбираем и показываем, что повреждено. Потом считаем. И только потом делаем.</div>
+  </div>
+
+  <div class="cols3">
+    <div class="col">
+      <div class="thumb"><img src="assets/damage.jpg" alt="Разобранная дверь автомобиля"></div>
+      <span class="num micro-lite">01</span>
+      <h3>Разбор и дефектовка</h3>
+      <p>Снимаем навесное, находим скрытые повреждения и составляем список работ. Клиент видит, из чего складывается смета.</p>
+    </div>
+    <div class="col">
+      <div class="thumb"><img src="assets/engine.jpg" alt="Двигатель на стенде после разборки"></div>
+      <span class="num micro-lite">02</span>
+      <h3>Работа с агрегатом</h3>
+      <p>Расточка, гильзовка, шлифовка, опрессовка — с подбором запчастей из наличия или под заказ.</p>
+    </div>
+    <div class="col">
+      <div class="thumb"><img src="assets/suspension.jpg" alt="Подвеска автомобиля на диагностике"></div>
+      <span class="num micro-lite">03</span>
+      <h3>Сборка и проверка</h3>
+      <p>Собираем, регулируем углы установки колёс и отдаём машину с перечнем выполненных работ.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:0">
+  <h2 class="statement">Кузов не прощает спешки.<br>Металл не прощает ошибок.</h2>
+  <div class="two-col" style="margin-top:clamp(40px,6vw,80px)">
+    <p class="lead">«АвтоМаг» — техцентр на проезде Некрасова, 6: два этажа, кирпичное здание, три парковки у входа. Работаем с иномарками, включая китайские марки, и держим запчасти в обороте.</p>
+    <div>
+      <div class="micro-lite" style="margin-bottom:16px">Что делаем</div>
+      <ul style="list-style:none;padding:0;margin:0;display:grid;gap:8px;font-size:15px">
+        <li>Кузовной ремонт и покраска</li>
+        <li>Ремонт двигателей и коробок</li>
+        <li>Ходовая и пневмоподвеска</li>
+        <li>Тюнинг и дополнительное оборудование</li>
+        <li>Шиномонтаж и запчасти</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec faq" id="faq" style="border-top:1px solid var(--line)">
+  <div class="sec-head">
+    <div class="kicker"><i></i><span class="micro">( 05 ) — Вопросы</span></div>
+    <div class="lead" style="max-width:30ch">Не нашли свой вопрос? Позвоните — ответим без скриптов.</div>
+  </div>
+
+  <div id="faq-list">
+    <div class="q">
+      <button class="q-head" aria-expanded="false">Как записаться и когда вы работаете?<span class="sign" aria-hidden="true">+</span></button>
+      <div class="q-body"><p>Приём с 10:00 до 18:00, по предварительному звонку: +7 903 843-46-00. Так мастер освобождает пост к вашему приезду, и вы не ждёте в очереди.</p></div>
+    </div>
+    <div class="q">
+      <button class="q-head" aria-expanded="false">Как оплатить работы?<span class="sign" aria-hidden="true">+</span></button>
+      <div class="q-body"><p>Наличными, переводом с карты или оплатой через банк. Детали оплаты и закрывающие документы обсуждаются при согласовании сметы.</p></div>
+    </div>
+    <div class="q">
+      <button class="q-head" aria-expanded="false">Где оставить машину?<span class="sign" aria-hidden="true">+</span></button>
+      <div class="q-body"><p>У здания три парковки, въезд с проезда Некрасова. От остановки «по требованию» — около девяти минут пешком. Внутри есть Wi-Fi для клиентов.</p></div>
+    </div>
+    <div class="q">
+      <button class="q-head" aria-expanded="false">Работаете с моей маркой?<span class="sign" aria-hidden="true">+</span></button>
+      <div class="q-body"><p>Да, техцентр работает с иномарками — от Audi и BMW до Changan, Chery и Haval. Запчасти подбираем по VIN, часть позиций есть в наличии.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="book" style="border-top:1px solid var(--line)">
+  <div class="book-grid">
+    <div>
+      <div class="kicker" style="margin-bottom:26px"><i></i><span class="micro">( 06 ) — Связь</span></div>
+      <h2 class="statement" style="font-size:clamp(28px,3.8vw,54px)">Оставьте номер —<br>перезвоним в рабочее время</h2>
+      <div style="margin-top:34px;display:grid;gap:10px" class="micro-lite">
+        <div>Тула, проезд Некрасова, 6 · 1 этаж</div>
+        <div>Центральный район, 300045</div>
+        <div>10:00–18:00 · по предварительному звонку</div>
+        <a href="tel:+79038434600" style="color:#fff">+7 903 843-46-00</a>
+        <a href="https://2gis.ru/tula/firm/70000001029095911" target="_blank" rel="noopener" style="color:#fff">Профиль в 2ГИС ↗</a>
+      </div>
+    </div>
+
+    <form id="bk-form" novalidate>
+      <div class="fld" id="f-name">
+        <label class="micro-lite" for="m-name">Имя</label>
+        <input type="text" id="m-name" placeholder="Как к вам обращаться" autocomplete="name">
+        <div class="err">Укажите имя</div>
+      </div>
+      <div class="fld" id="f-phone">
+        <label class="micro-lite" for="m-phone">Телефон</label>
+        <input type="tel" id="m-phone" placeholder="+7 900 000-00-00" autocomplete="tel">
+        <div class="err">Нужен телефон из 10 цифр</div>
+      </div>
+      <div class="fld">
+        <label class="micro-lite" for="m-msg">Машина и что случилось</label>
+        <textarea id="m-msg" rows="2" placeholder="Например: Skoda Octavia 2016, помято заднее крыло"></textarea>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap">
+        <button class="pill solid" type="submit">Отправить заявку <span aria-hidden="true">→</span></button>
+        <span class="micro-lite" style="max-width:26ch">Нажимая, вы соглашаетесь на обработку данных</span>
+      </div>
+      <div class="ok" id="m-ok">Заявка принята. Это демонстрационный макет — данные никуда не отправляются. Чтобы записаться по-настоящему, позвоните: +7 903 843-46-00.</div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <h2 class="foot-big">Приезжайте</h2>
+  <div style="display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center;margin-bottom:clamp(30px,5vw,70px)">
+    <a class="pill solid" href="tel:+79038434600">Позвонить <span aria-hidden="true">→</span></a>
+    <a class="pill" href="https://2gis.ru/tula/firm/70000001029095911" target="_blank" rel="noopener">2ГИС ↗</a>
+  </div>
+  <div class="foot-row">
+    <div class="micro-lite">© 2026 АвтоМаг · демонстрационный макет<br>данные и фото — из карточки организации на 2ГИС</div>
+    <div class="foot-links micro-lite">
+      <a href="#services">Услуги</a>
+      <a href="#approach">Как работаем</a>
+      <a href="#faq">Вопросы</a>
+      <a href="#book">Контакты</a>
+    </div>
+    <div class="micro-lite">Тула · проезд Некрасова, 6</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var overlay = document.getElementById('overlay');
+  var openBtn = document.getElementById('menu-open');
+  var closeBtn = document.getElementById('menu-close');
+  var hud = document.querySelector('.hud');
+  var wm = document.querySelector('.wordmark');
+
+  function fitWordmark(){
+    if(!wm) return;
+    var box = wm.clientWidth;
+    if(!box) return;
+    wm.style.position = 'absolute';
+    wm.style.visibility = 'hidden';
+    wm.style.width = 'auto';
+    wm.style.fontSize = '100px';
+    var textW = wm.offsetWidth;
+    wm.style.position = '';
+    wm.style.visibility = '';
+    wm.style.width = '';
+    if(textW > 0){
+      wm.style.fontSize = (100 * box / textW * 0.995).toFixed(2) + 'px';
+    }
+  }
+  fitWordmark();
+  window.addEventListener('resize', fitWordmark);
+  if(document.fonts && document.fonts.ready){ document.fonts.ready.then(fitWordmark); }
+
+  window.addEventListener('scroll', function(){
+    hud.classList.toggle('scrolled', window.scrollY > window.innerHeight * 0.55);
+  }, {passive:true});
+
+  function setMenu(open){
+    overlay.classList.toggle('open', open);
+    openBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    document.body.style.overflow = open ? 'hidden' : '';
+    if(open) closeBtn.focus(); else openBtn.focus();
+  }
+  openBtn.addEventListener('click', function(){ setMenu(true); });
+  closeBtn.addEventListener('click', function(){ setMenu(false); });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && overlay.classList.contains('open')) setMenu(false);
+  });
+  overlay.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){ setMenu(false); });
+  });
+
+  document.querySelectorAll('.q-head').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var q = btn.parentElement;
+      var body = q.querySelector('.q-body');
+      var open = q.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      body.style.height = open ? body.scrollHeight + 'px' : '0px';
+    });
+  });
+
+  var form = document.getElementById('bk-form');
+  var ok = document.getElementById('m-ok');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = document.getElementById('m-name');
+    var phone = document.getElementById('m-phone');
+    var valid = true;
+    var nameOk = name.value.trim().length > 0;
+    document.getElementById('f-name').classList.toggle('invalid', !nameOk);
+    if(!nameOk) valid = false;
+    var phoneOk = phone.value.replace(/\D/g,'').length >= 10;
+    document.getElementById('f-phone').classList.toggle('invalid', !phoneOk);
+    if(!phoneOk) valid = false;
+    if(!valid){ (nameOk ? phone : name).focus(); return; }
+    ok.classList.add('show');
+    ok.scrollIntoView({block:'nearest', behavior:'smooth'});
+    form.reset();
+  });
+})();
+</script>
+</body>
+</html>
