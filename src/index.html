@@ -11,6 +11,7 @@
     --white:#fff;
     --grey:#8A8A8A;
     --line:rgba(255,255,255,.18);
+    --accent:#FF6A13;
     --pad:clamp(18px,3.4vw,52px);
   }
   *{box-sizing:border-box}
@@ -50,8 +51,8 @@
     transition:background .2s,color .2s;white-space:nowrap;
   }
   .pill:hover{background:#fff;color:#000}
-  .pill.solid{background:#fff;color:#000}
-  .pill.solid:hover{background:transparent;color:#fff}
+  .pill.solid{background:var(--accent);border-color:var(--accent);color:#0A0A0A}
+  .pill.solid:hover{background:#fff;border-color:#fff;color:#000}
 
   /* overlay */
   .overlay{
@@ -71,17 +72,27 @@
   .overlay-bottom{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:18px}
 
   /* hero */
-  .hero{min-height:100svh;position:relative;display:flex;flex-direction:column;justify-content:center;padding:0 var(--pad)}
+  .hero{min-height:100svh;display:flex;flex-direction:column;padding:0 var(--pad)}
   .wordmark{
-    margin:0;font-size:19vw;line-height:.86;letter-spacing:-.055em;font-weight:700;
-    text-align:center;white-space:nowrap;color:#fff;padding:0 0 .04em;
+    margin:clamp(84px,12vh,132px) 0 0;font-size:19vw;line-height:.84;letter-spacing:-.055em;font-weight:700;
+    text-align:center;white-space:nowrap;color:#fff;
   }
-  .hero-line{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:clamp(14px,2.5vw,28px);padding-top:12px}
-  .hero-mid{position:absolute;left:var(--pad);right:var(--pad);bottom:calc(var(--pad) + 34px);display:flex;justify-content:space-between;align-items:flex-end;gap:20px}
-  .hero-strip{
-    position:absolute;left:var(--pad);right:var(--pad);bottom:var(--pad);display:flex;justify-content:space-between;
-    align-items:flex-end;gap:18px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:12px;
+  .hero-body{
+    display:flex;justify-content:space-between;align-items:flex-end;gap:clamp(24px,5vw,70px);
+    margin-top:auto;padding:clamp(26px,4vh,44px) 0 26px;flex-wrap:wrap;
   }
+  .hero-copy{max-width:44ch}
+  .hero-copy .eyebrow{display:flex;align-items:center;gap:9px;margin-bottom:16px;color:#D6D6D6}
+  .hero-copy .eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--accent);display:block;flex:0 0 auto}
+  .hero-copy h2{font-size:clamp(24px,3.2vw,44px);line-height:1.06;letter-spacing:-.035em;font-weight:700;margin:0 0 22px}
+  .hero-cta{display:flex;gap:10px;flex-wrap:wrap}
+  .hero-nums{display:flex;gap:clamp(20px,3.4vw,44px)}
+  .hero-nums b{display:block;font-size:clamp(22px,2.6vw,34px);line-height:1;letter-spacing:-.04em;margin-bottom:6px}
+  .hero-nums span{font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--grey)}
+  .hero-photo{margin:0 calc(var(--pad) * -1);height:clamp(180px,30vh,380px);overflow:hidden;position:relative}
+  .hero-photo img{width:100%;height:100%;object-fit:cover;object-position:center 55%}
+  .hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35),transparent 45%,rgba(0,0,0,.55))}
+  .hero-photo .cap{position:absolute;left:var(--pad);right:var(--pad);bottom:14px;display:flex;justify-content:space-between;gap:20px;z-index:2;flex-wrap:wrap}
   .socials{display:flex;gap:14px;align-items:center}
   .socials a:hover{color:var(--grey)}
 
@@ -93,7 +104,7 @@
   @keyframes roll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
   /* sections */
-  .sec{padding:clamp(80px,11vw,180px) var(--pad)}
+  .sec{padding:clamp(66px,9vw,132px) var(--pad)}
   .sec-head{display:flex;justify-content:space-between;gap:30px;align-items:flex-start;margin-bottom:clamp(36px,5vw,74px)}
   .kicker{display:flex;align-items:center;gap:10px}
   .kicker i{display:block;width:26px;height:1px;background:#fff}
@@ -174,6 +185,17 @@
   .rv-top b{display:block;font-size:13.5px;font-weight:700;letter-spacing:-.01em;line-height:1.25}
   .rv-top span{font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--grey)}
   .rv p{margin:0;font-size:13.5px;line-height:1.58;color:#C4C4C4}
+  .rv.is-hidden{display:none}
+  .reviews-more{display:flex;justify-content:center;margin-top:32px}
+
+  /* sticky mobile call bar */
+  .callbar{display:none}
+  @media (max-width:900px){
+    .callbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:70;background:var(--accent);color:#0A0A0A;mix-blend-mode:normal}
+    .callbar a{flex:1;text-align:center;padding:15px 10px;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
+    .callbar a + a{border-left:1px solid rgba(0,0,0,.25)}
+    body{padding-bottom:50px}
+  }
 
   /* faq */
   .faq{border-top:1px solid var(--line)}
@@ -234,10 +256,12 @@
     .item .price{text-align:right}
     .hud-left p{display:none}
     .band-meta{flex-direction:column;align-items:flex-start;gap:10px}
-    .hero-mid{position:static;margin-top:26px;flex-direction:column;align-items:flex-start}
-    .hero{padding-top:calc(var(--pad) + 70px);padding-bottom:calc(var(--pad) + 70px);min-height:auto;gap:10px}
-    .hero-strip{position:static;margin-top:34px}
-    .wordmark{white-space:nowrap;text-align:center}
+    .hero{min-height:auto;padding-bottom:0}
+    .hero-body{flex-direction:column;align-items:flex-start;gap:24px;margin-top:36px;padding-bottom:24px}
+    .hero-nums{gap:22px;flex-wrap:wrap}
+    .hero-photo{height:clamp(170px,26vh,240px)}
+    .hero-photo .cap{display:none}
+    .wordmark{white-space:nowrap;text-align:center;margin-top:74px}
     .overlay-bottom{flex-direction:column}
     .nav-big a{padding:0}
   }
@@ -255,7 +279,6 @@
 
 <div class="hud">
   <div class="hud-left">
-    <p>Кузовной ремонт и техцентр.<br>Тула, проезд Некрасова, 6.</p>
     <a class="pill" href="tel:+79038434600">Позвонить <span aria-hidden="true">→</span></a>
   </div>
   <div class="hud-right">
@@ -290,22 +313,32 @@
 
 <header class="hero" id="top">
   <h1 class="wordmark">АВТОМАГ</h1>
-  <div class="hero-line">
-    <span class="micro-lite">Кузовной ремонт · двигатели · Тула</span>
-    <span class="micro-lite">4.6 на 2ГИС · 30 оценок</span>
-  </div>
-  <div class="hero-mid">
-    <a class="pill solid" href="#book">Записаться на осмотр <span aria-hidden="true">→</span></a>
-    <div class="micro-lite" style="text-align:right">Кузов · двигатель · АКПП<br>ходовая · тюнинг · шины</div>
-  </div>
-  <div class="hero-strip">
-    <div class="micro-lite">Автотехцентр · ООО «АвтоМаг» · Тула</div>
-    <div class="socials micro-lite">
-      <a href="https://2gis.ru/tula/firm/70000001029095911" target="_blank" rel="noopener">4.6 на 2ГИС</a><span>/</span>
-      <a href="#services">Услуги</a><span>/</span>
-      <a href="tel:+79038434600">+7 903 843-46-00</a>
+
+  <div class="hero-body">
+    <div class="hero-copy">
+      <div class="eyebrow micro-lite"><i></i>Тула · проезд Некрасова, 6 · открыто до 18:00</div>
+      <h2>Кузовной ремонт<br>с дефектовкой до сметы</h2>
+      <div class="hero-cta">
+        <a class="pill solid" href="#book">Записаться на осмотр <span aria-hidden="true">→</span></a>
+        <a class="pill" href="tel:+79038434600">+7 903 843-46-00</a>
+      </div>
+    </div>
+
+    <div class="hero-nums">
+      <div><b>4.6</b><span>на 2ГИС</span></div>
+      <div><b>25</b><span>отзывов</span></div>
+      <div><b>30</b><span>фото работ</span></div>
+      <div><b>10–18</b><span>по звонку</span></div>
     </div>
   </div>
+
+  <figure class="hero-photo">
+    <img src="assets/band.jpg" alt="Автомобиль Kia с разобранной передней частью в цеху">
+    <figcaption class="cap">
+      <span class="micro">( 01 ) — Цех</span>
+      <span class="micro">Разбор и дефектовка · покраска · сварка</span>
+    </figcaption>
+  </figure>
 </header>
 
 <div class="ticker" aria-hidden="true">
@@ -315,19 +348,11 @@
   </div>
 </div>
 
-<section class="band">
-  <img src="assets/band.jpg" alt="Автомобиль Kia с разобранной передней частью в цеху">
-  <div class="band-meta">
-    <div class="micro">( 01 ) — Цех</div>
-    <div class="micro" style="text-align:right">Разбор и дефектовка<br>Кузовной ремонт · покраска · сварка</div>
-  </div>
-</section>
-
 <div class="facts">
-  <div><b>4.6</b><span>рейтинг на 2ГИС</span></div>
-  <div><b>30</b><span>оценок и 26 отзывов</span></div>
+  <div><b>25</b><span>отзывов на 2ГИС</span></div>
+  <div><b>30</b><span>фотографий работ</span></div>
   <div><b>3</b><span>парковки у здания</span></div>
-  <div><b>10–18</b><span>приём, по записи</span></div>
+  <div><b>9 мин</b><span>от остановки пешком</span></div>
 </div>
 
 <section class="sec" id="services">
@@ -527,6 +552,9 @@
     <article class="rv"><div class="rv-top"><div class="rv-av" aria-hidden="true">ДТ</div><div><b>Диман Тихненко</b><span>2ГИС · 29 ноября 2021</span></div></div><p>В который раз убеждаюсь, что здесь толковые мастера работают. Машину перед продажей подготовили на совесть, все царапины заделали, спасибо!</p></article>
     <article class="rv"><div class="rv-top"><div class="rv-av" aria-hidden="true">НГ</div><div><b>Николай Груздев</b><span>2ГИС · 11 августа 2021</span></div></div><p>Специалисты. Хорошая цена.</p></article>
   </div>
+  <div class="reviews-more">
+    <button class="pill" id="more-reviews" aria-expanded="false" aria-controls="reviews">Показать все 25 отзывов <span aria-hidden="true">↓</span></button>
+  </div>
   <div class="list-foot">
     <div class="micro-lite">Отзывы опубликованы без правок и отбора — включая критические</div>
     <div class="micro-lite">( 25 )</div>
@@ -640,6 +668,11 @@
   </div>
 </footer>
 
+<div class="callbar">
+  <a href="tel:+79038434600">Позвонить</a>
+  <a href="#book">Записаться на осмотр</a>
+</div>
+
 <script>
 (function(){
   var overlay = document.getElementById('overlay');
@@ -661,7 +694,7 @@
     wm.style.visibility = '';
     wm.style.width = '';
     if(textW > 0){
-      wm.style.fontSize = (100 * box / textW * 0.995).toFixed(2) + 'px';
+      wm.style.fontSize = (100 * box / textW * 0.965).toFixed(2) + 'px';
     }
   }
   fitWordmark();
@@ -702,6 +735,20 @@
       body.style.height = open ? body.scrollHeight + 'px' : '0px';
     });
   });
+
+  var revs = [].slice.call(document.querySelectorAll('.reviews .rv'));
+  var moreBtn = document.getElementById('more-reviews');
+  if(moreBtn && revs.length > 6){
+    revs.slice(6).forEach(function(el){ el.classList.add('is-hidden'); });
+    moreBtn.addEventListener('click', function(){
+      var expanded = moreBtn.getAttribute('aria-expanded') === 'true';
+      revs.slice(6).forEach(function(el){ el.classList.toggle('is-hidden', expanded); });
+      moreBtn.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+      moreBtn.innerHTML = expanded
+        ? 'Показать все ' + revs.length + ' отзывов <span aria-hidden="true">↓</span>'
+        : 'Свернуть отзывы <span aria-hidden="true">↑</span>';
+    });
+  }
 
   var form = document.getElementById('bk-form');
   var ok = document.getElementById('m-ok');
