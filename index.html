@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>АвтоМаг — автотехцентр в Туле · кузовной ремонт, двигатели, АКПП</title>
 <meta name="description" content="Автотехцентр «АвтоМаг» в Туле: кузовной ремонт и покраска, ремонт двигателей и АКПП, ходовая, тюнинг, шиномонтаж, запчасти. Проезд Некрасова, 6. +7 903 843-46-00.">
+<script>document.documentElement.className += " js";setTimeout(function(){document.documentElement.classList.add("ready");},6000);</script>
 <style>
   :root{
     --black:#14110E;
@@ -72,6 +73,35 @@
   .nav-big a:hover{transform:translateX(12px)}
   .overlay-bottom{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:18px}
 
+  /* loader */
+  .loader{
+    position:fixed;inset:0;z-index:200;background:var(--black);display:flex;flex-direction:column;
+    justify-content:space-between;padding:var(--pad);clip-path:inset(0 0 0 0);
+    transition:clip-path 1s cubic-bezier(.76,0,.24,1);
+  }
+  .loader.done{clip-path:inset(0 0 100% 0)}
+  .loader.done .loader-center{opacity:0;transform:translateY(-14px);transition:opacity .45s,transform .55s cubic-bezier(.4,0,1,1)}
+  .loader-top,.loader-bottom{display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
+  .loader-center{margin:auto 0;display:flex;flex-direction:column;align-items:center;gap:clamp(16px,2.6vh,26px);text-align:center}
+  .loader-name{
+    font-size:clamp(46px,14.5vw,186px);line-height:.9;letter-spacing:-.055em;font-weight:700;color:#fff;
+    white-space:nowrap;overflow:hidden;padding:0 0 .06em
+  }
+  .loader-name span{display:block;transform:translateY(115%);animation:loaderUp .9s .08s cubic-bezier(.22,.61,.36,1) forwards}
+  @keyframes loaderUp{to{transform:translateY(0)}}
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  .loader-tag{opacity:0;animation:fadeIn .8s .5s forwards}
+  .loader-line{height:1px;background:rgba(244,241,234,.16);position:relative;overflow:hidden;width:100%}
+  .loader-line i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--accent);transition:width .16s linear}
+  .loader-count{font-size:clamp(38px,7.2vw,104px);font-weight:700;letter-spacing:-.055em;line-height:.85;font-variant-numeric:tabular-nums;color:#fff;display:flex;align-items:flex-start;gap:3px}
+  .loader-count span{font-size:.3em;color:var(--grey);margin-top:.4em;letter-spacing:0}
+  body.loading{overflow:hidden}
+  .hero-copy,.hero-shot,.hero-nums{opacity:0}
+  html.ready .hero-copy{animation:fadeUp .8s .05s cubic-bezier(.22,.61,.36,1) both}
+  html.ready .hero-shot{animation:fadeUp .9s .14s cubic-bezier(.22,.61,.36,1) both}
+  html.ready .hero-nums{animation:fadeUp .8s .22s cubic-bezier(.22,.61,.36,1) both}
+  @media (max-width:620px){.loader-top .micro-lite:last-child{display:none}.loader-count{font-size:clamp(34px,11vw,60px)}}
+  @media (prefers-reduced-motion:reduce){.loader{display:none}.hero-copy,.hero-shot,.hero-nums{opacity:1}}
   /* hero */
   .hero{display:flex;flex-direction:column;padding:0 var(--pad) 0;position:relative}
   .hero-top{display:flex;justify-content:space-between;align-items:center;gap:20px;padding-top:clamp(78px,10vh,104px)}
@@ -334,6 +364,22 @@
 </head>
 <body>
 
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader-top">
+    <span class="micro-lite">АвтоМаг · автотехцентр</span>
+    <span class="micro-lite">Тула · проезд Некрасова, 6</span>
+  </div>
+  <div class="loader-center">
+    <div class="loader-name"><span>АВТОМАГ</span></div>
+    <div class="micro-lite loader-tag">автотехцентр · кузовной ремонт · Тула</div>
+    <div class="loader-line"><i id="loader-bar"></i></div>
+  </div>
+  <div class="loader-bottom">
+    <span class="micro-lite">загрузка</span>
+    <span class="loader-count"><b id="loader-num">0</b><span>%</span></span>
+  </div>
+</div>
+<noscript><style>.loader{display:none}</style></noscript>
 <div class="progress" id="scroll-progress" aria-hidden="true"></div>
 
 <div class="hud">
@@ -939,21 +985,77 @@
     if(reduced){ el.textContent = fmt(to); return; }
     requestAnimationFrame(step);
   }
-  if('IntersectionObserver' in window && !reduced){
-    var cio = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){
-        if(e.isIntersecting){ animateCount(e.target); cio.unobserve(e.target); }
-      });
-    }, {threshold:.6});
-    [].forEach.call(counters, function(c){ cio.observe(c); });
-  } else {
+
+  function initCounters(){
     [].forEach.call(counters, function(c){
       var to = parseFloat(c.getAttribute('data-to'));
       var dec = parseInt(c.getAttribute('data-dec') || '0', 10);
-      c.textContent = dec ? to.toFixed(dec).replace('.', ',') : String(to);
+      if(reduced || !('IntersectionObserver' in window)){
+        c.textContent = dec ? to.toFixed(dec).replace('.', ',') : String(to);
+        return;
+      }
+      var co = new IntersectionObserver(function(entries){
+        entries.forEach(function(e){
+          if(e.isIntersecting){ animateCount(e.target); co.unobserve(e.target); }
+        });
+      }, {threshold:.6});
+      co.observe(c);
     });
   }
 
+  /* ---------- preloader ---------- */
+  var loader = document.getElementById('loader');
+  var lnum = document.getElementById('loader-num');
+  var lbar = document.getElementById('loader-bar');
+  var booted = false;
+
+  function boot(){
+    if(booted) return;
+    booted = true;
+    document.body.classList.remove('loading');
+    document.documentElement.classList.add('ready');
+    initCounters();
+  }
+
+  if(loader && !reduced){
+    document.body.classList.add('loading');
+    var t0 = performance.now(), MIN = 1750, shown = 0, finished = false;
+    var loaded = document.readyState === 'complete';
+    window.addEventListener('load', function(){ loaded = true; });
+
+    function tick(t){
+      if(finished) return;
+      var el = t - t0;
+      var target = Math.min(96, (el / MIN) * 96);
+      if(target > shown) shown = target;
+      lnum.textContent = Math.round(shown);
+      lbar.style.width = shown + '%';
+      if(!(loaded && el >= MIN)) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+
+    function finish(){
+      if(finished) return;
+      finished = true;
+      lnum.textContent = '100';
+      lbar.style.width = '100%';
+      setTimeout(function(){
+        boot();
+        loader.classList.add('done');
+        setTimeout(function(){ loader.style.display = 'none'; }, 1100);
+      }, 240);
+    }
+
+    (function guard(){
+      if(finished) return;
+      if(loaded && performance.now() - t0 >= MIN) finish();
+      else setTimeout(guard, 80);
+    })();
+    setTimeout(finish, 5200);
+  } else {
+    if(loader) loader.style.display = 'none';
+    boot();
+  }
   /* ---------- calculator ---------- */
   var cw = document.getElementById('cw');
   var cc = document.getElementById('cc');
