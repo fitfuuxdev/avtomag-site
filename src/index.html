@@ -96,48 +96,51 @@
   .loader-count{font-size:clamp(38px,7.2vw,104px);font-weight:700;letter-spacing:-.055em;line-height:.85;font-variant-numeric:tabular-nums;color:#fff;display:flex;align-items:flex-start;gap:3px}
   .loader-count span{font-size:.3em;color:var(--grey);margin-top:.4em;letter-spacing:0}
   body.loading{overflow:hidden}
-  .hero-copy,.hero-shot,.hero-nums{opacity:0}
+  .hero-copy,.hero-nums{opacity:0}
   html.ready .hero-copy{animation:fadeUp .8s .05s cubic-bezier(.22,.61,.36,1) both}
-  html.ready .hero-shot{animation:fadeUp .9s .14s cubic-bezier(.22,.61,.36,1) both}
   html.ready .hero-nums{animation:fadeUp .8s .22s cubic-bezier(.22,.61,.36,1) both}
   @media (max-width:620px){.loader-top .micro-lite:last-child{display:none}.loader-count{font-size:clamp(34px,11vw,60px)}}
-  @media (prefers-reduced-motion:reduce){.loader{display:none}.hero-copy,.hero-shot,.hero-nums{opacity:1}}
+  @media (prefers-reduced-motion:reduce){.loader{display:none}.hero-copy,.hero-nums{opacity:1}}
   /* hero */
-  .hero{display:flex;flex-direction:column;padding:0 var(--pad) 0;position:relative}
+  .hero{position:relative;overflow:hidden;display:flex;flex-direction:column;padding:0 var(--pad);min-height:92svh}
+  .hero-bg{position:absolute;inset:0;z-index:0}
+  .hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center 58%}
+  .hero-bg::before{display:none}
+  .hero-bg::after{
+    content:"";position:absolute;inset:0;
+    background:
+      linear-gradient(100deg,rgba(20,17,14,.96) 0%,rgba(20,17,14,.88) 34%,rgba(20,17,14,.62) 66%,rgba(20,17,14,.46) 100%),
+      linear-gradient(180deg,rgba(20,17,14,.75) 0%,transparent 24%,transparent 52%,rgba(20,17,14,.85) 100%);
+  }  .hero-inner{position:relative;z-index:2;display:flex;flex-direction:column;flex:1}
   .hero-top{display:flex;justify-content:space-between;align-items:center;gap:20px;padding-top:clamp(78px,10vh,104px)}
-  .brandline{display:flex;align-items:center;gap:12px;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:#DDD7CE}
+  .brandline{display:flex;align-items:center;gap:12px;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:#EDE8E0}
   .brandline i{display:block;width:24px;height:1px;background:var(--accent)}
   .brandline b{font-weight:700}
-  .brandline span{color:var(--grey);letter-spacing:.2em;font-size:9.5px}
-  .wordmark{margin:clamp(14px,2.4vh,26px) 0 0;font-size:15vw;line-height:.88;letter-spacing:-.05em;font-weight:700;text-align:center;white-space:nowrap;color:#fff}
-  .hero-sub{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:clamp(12px,2vh,20px);padding-top:11px}
-  .hero-main{display:grid;grid-template-columns:1fr minmax(0,440px);gap:clamp(22px,4vw,60px);align-items:end;margin-top:clamp(30px,5.2vh,58px);padding:0 0 clamp(20px,3vh,30px)}
-  .hero-copy .eyebrow{display:flex;align-items:center;gap:10px;margin-bottom:16px;color:#CFC8BF}
-  .hero-copy .eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--accent);display:block;flex:0 0 auto}
-  .hero-copy h2{font-size:clamp(22px,2.5vw,34px);line-height:1.12;letter-spacing:-.03em;font-weight:700;margin:0 0 18px;max-width:19ch}
+  .brandline span{color:#BDB4A9;letter-spacing:.2em;font-size:9.5px}
+  .wordmark{margin:clamp(14px,2.6vh,30px) 0 0;font-size:15vw;line-height:.88;letter-spacing:-.05em;font-weight:700;text-align:center;white-space:nowrap;color:#fff;text-shadow:0 2px 40px rgba(0,0,0,.35)}
+  .hero-sub .micro-lite{color:#D3CBC1}
+  .hero-sub{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid rgba(244,241,234,.25);margin-top:clamp(12px,2vh,20px);padding-top:11px}
+  .hero-main{max-width:46ch;margin-top:clamp(28px,5.6vh,58px)}
+  .hero-copy .eyebrow{display:flex;align-items:center;gap:10px;margin-bottom:16px;color:#E4DCD2}
+  .hero-copy .eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--accent);display:block;flex:0 0 auto;box-shadow:0 0 0 5px rgba(255,106,19,.16)}
+  .hero-copy h2{font-size:clamp(22px,2.5vw,34px);line-height:1.12;letter-spacing:-.03em;font-weight:700;margin:0 0 18px;max-width:19ch;color:#fff}
   .hero-copy h2 em{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-weight:400}
-  .hero-copy .lead{max-width:40ch;color:#B9B1A7;font-size:15px;line-height:1.55;margin:0 0 22px}
+  .hero-copy .lead{max-width:40ch;color:#D3CBC1;font-size:15px;line-height:1.55;margin:0 0 22px}
   .hero-cta{display:flex;align-items:center;gap:clamp(14px,2vw,26px);flex-wrap:wrap}
-  .hero-tel{font-size:14.5px;padding-bottom:3px;border-bottom:1px solid rgba(244,241,234,.3);transition:border-color .2s,color .2s;white-space:nowrap}
+  .hero-tel{font-size:14.5px;padding-bottom:3px;border-bottom:1px solid rgba(244,241,234,.4);transition:border-color .2s,color .2s;white-space:nowrap;color:#fff}
   .hero-tel:hover{border-color:var(--accent);color:var(--accent)}
-  .hero-shot{margin:0;border:1px solid var(--line);padding:9px;background:rgba(255,255,255,.02)}
-  .hero-shot img{width:100%;height:clamp(190px,25vh,300px);object-fit:cover;display:block}
-  .hero-shot figcaption{display:flex;justify-content:space-between;gap:12px;padding-top:9px}
-  .hero-foot{margin-top:auto;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:clamp(16px,3vw,40px);padding:14px 0 clamp(14px,2vh,20px);flex-wrap:wrap}
+  .hero-foot{margin-top:auto;border-top:1px solid rgba(244,241,234,.25);display:flex;justify-content:space-between;align-items:center;gap:clamp(16px,3vw,40px);padding:14px 0 clamp(16px,2.4vh,24px);flex-wrap:wrap}
   .hero-nums{display:flex}
-  .hero-nums > div{padding:0 clamp(14px,2.4vw,34px);border-right:1px solid var(--line)}
+  .hero-nums > div{padding:0 clamp(14px,2.4vw,34px);border-right:1px solid rgba(244,241,234,.22)}
   .hero-nums > div:first-child{padding-left:0}
   .hero-nums > div:last-child{border-right:0}
   .hero-nums b{display:block;font-size:clamp(18px,1.9vw,26px);line-height:1;letter-spacing:-.04em;margin-bottom:6px}
   .hero-nums b span,.facts b span{font-size:inherit;letter-spacing:inherit;text-transform:none;color:inherit}
-  .hero-nums span{font-size:9px;letter-spacing:.13em;text-transform:uppercase;color:var(--grey);display:block;line-height:1.35}
-  .hero-copy,.hero-shot,.hero-nums{animation:fadeUp .8s cubic-bezier(.22,.61,.36,1) both}
-  .hero-copy{animation-delay:.06s}
-  .hero-shot{animation-delay:.12s}
-  .hero-nums{animation-delay:.18s}
-  @keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+  .hero-nums span{font-size:9px;letter-spacing:.13em;text-transform:uppercase;color:#BDB4A9;display:block;line-height:1.35}
   .socials{display:flex;gap:14px;align-items:center}
   .socials a:hover{color:var(--grey)}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+
   /* ticker */
   .ticker{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:15px 0;background:var(--black)}
   .ticker-in{display:flex;gap:40px;width:max-content;animation:roll 44s linear infinite;white-space:nowrap}
@@ -336,10 +339,13 @@
     .hero-top{padding-top:74px}
     .wordmark{margin-top:12px}
     .hero-sub{gap:8px;flex-direction:column;margin-top:14px}
-    .hero-main{grid-template-columns:1fr;gap:24px;align-items:start;margin-top:22px;padding-bottom:22px}
+    .hero{min-height:auto}
+    .hero-bg img{object-position:center 45%}
+    .hero-bg::after{background:linear-gradient(180deg,rgba(20,17,14,.9) 0%,rgba(20,17,14,.62) 45%,rgba(20,17,14,.94) 100%)}
+    .hero-main{margin-top:24px;max-width:none}
     .hero-copy h2{font-size:clamp(21px,5.6vw,28px);max-width:20ch}
     .hero-copy .lead{font-size:14px}
-    .hero-shot img{height:clamp(170px,24vh,230px)}
+    .hero-foot{padding-top:16px}
     .hero-nums{flex-wrap:wrap;gap:16px 0}
     .hero-nums > div{padding:0 14px}
     .hero-nums > div:nth-child(2n){border-right:0}
@@ -417,46 +423,44 @@
 </div>
 
 <header class="hero" id="top">
-  <div class="hero-top">
-    <div class="brandline"><i></i><b>АвтоМаг</b><span>автосервис</span></div>
-    <span class="micro-lite">Тула · проезд Некрасова, 6</span>
+  <div class="hero-bg" aria-hidden="true">
+    <img src="assets/hero-gen.jpg" alt="">
   </div>
 
-  <h1 class="wordmark"><span>АВТОМАГ</span></h1>
+  <div class="hero-inner">
+    <div class="hero-top">
+      <div class="brandline"><i></i><b>АвтоМаг</b><span>автосервис</span></div>
+      <span class="micro-lite">Тула · проезд Некрасова, 6</span>
+    </div>
 
-  <div class="hero-sub">
-    <span class="micro-lite">Кузовной ремонт · покраска · двигатели · Тула</span>
-    <span class="micro-lite">4.6 на 2ГИС · 25 отзывов</span>
-  </div>
+    <h1 class="wordmark"><span>АВТОМАГ</span></h1>
 
-  <div class="hero-main">
-    <div class="hero-copy">
-      <div class="eyebrow micro-lite"><i></i>Открыто до 18:00</div>
-      <h2>Кузовной ремонт с дефектовкой <em>до сметы</em></h2>
-      <p class="lead">Показываем повреждения и считаем стоимость до начала работ. Покраска, геометрия, двигатели и коробки.</p>
-      <div class="hero-cta">
-        <a class="pill solid" href="#book">Записаться на осмотр <span aria-hidden="true">→</span></a>
-        <a class="hero-tel" href="tel:+79038434600">+7 903 843-46-00</a>
+    <div class="hero-sub">
+      <span class="micro-lite">Кузовной ремонт · покраска · двигатели · Тула</span>
+      <span class="micro-lite">4.6 на 2ГИС · 25 отзывов</span>
+    </div>
+
+    <div class="hero-main">
+      <div class="hero-copy">
+        <div class="eyebrow micro-lite"><i></i>Открыто до 18:00</div>
+        <h2>Кузовной ремонт с дефектовкой <em>до сметы</em></h2>
+        <p class="lead">Показываем повреждения и считаем стоимость до начала работ. Покраска, геометрия, двигатели и коробки.</p>
+        <div class="hero-cta">
+          <a class="pill solid" href="#book">Записаться на осмотр <span aria-hidden="true">→</span></a>
+          <a class="hero-tel" href="tel:+79038434600">+7 903 843-46-00</a>
+        </div>
       </div>
     </div>
 
-    <figure class="hero-shot">
-      <img src="assets/hero-gen.jpg" alt="Автомобиль на подъёмнике в цеху автосервиса">
-      <figcaption>
-        <span class="micro">( 01 ) — Цех</span>
-        <span class="micro">Кузовной ремонт</span>
-      </figcaption>
-    </figure>
-  </div>
-
-  <div class="hero-foot">
-    <div class="hero-nums">
-      <div><b><span class="count" data-to="4.6" data-dec="1">0</span></b><span>на 2ГИС</span></div>
-      <div><b><span class="count" data-to="25">0</span></b><span>отзывов</span></div>
-      <div><b><span class="count" data-to="30">0</span></b><span>фото работ</span></div>
-      <div><b>10–18</b><span>по звонку</span></div>
+    <div class="hero-foot">
+      <div class="hero-nums">
+        <div><b><span class="count" data-to="4.6" data-dec="1">0</span></b><span>на 2ГИС</span></div>
+        <div><b><span class="count" data-to="25">0</span></b><span>отзывов</span></div>
+        <div><b><span class="count" data-to="30">0</span></b><span>фото работ</span></div>
+        <div><b>10–18</b><span>по звонку</span></div>
+      </div>
+      <span class="micro-lite">↓ листайте</span>
     </div>
-    <span class="micro-lite">↓ листайте</span>
   </div>
 </header>
 <div class="ticker" aria-hidden="true">
